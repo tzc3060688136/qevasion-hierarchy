@@ -1,0 +1,7 @@
+﻿label,count,split
+Ambivalent,2040,train
+Clear Reply,1052,train
+Clear Non-Reply,356,train
+Ambivalent,206,test
+Clear Reply,79,test
+Clear Non-Reply,23,test

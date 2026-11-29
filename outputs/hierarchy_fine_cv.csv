@@ -1,0 +1,10 @@
+﻿evasion_label,粗类,样本数,九类召回,判为CR,判为Amb,判为CNR
+Explicit,Clear Reply,1052,0.326,0.5143,0.3916,0.0941
+Dodging,Ambivalent,706,0.238,0.2762,0.5482,0.1756
+Implicit,Ambivalent,488,0.2398,0.332,0.541,0.127
+General,Ambivalent,386,0.2617,0.2902,0.5959,0.114
+Deflection,Ambivalent,381,0.2336,0.2782,0.6063,0.1155
+Declining to answer,Clear Non-Reply,145,0.3103,0.1448,0.3931,0.4621
+Claims ignorance,Clear Non-Reply,119,0.2857,0.2773,0.3025,0.4202
+Clarification,Clear Non-Reply,92,0.4457,0.1413,0.3043,0.5543
+Partial/half-answer,Ambivalent,79,0.1013,0.2911,0.5063,0.2025

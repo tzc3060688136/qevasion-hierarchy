@@ -1,0 +1,11 @@
+{
+  "accuracy": 0.6298701298701299,
+  "macro_precision": 0.4693353627600203,
+  "macro_recall": 0.42537576609262046,
+  "macro_f1": 0.435539914963532,
+  "model": "Sentence Transformer + Logistic Regression",
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "max_seq_length": 256,
+  "feature_dimension": 1536,
+  "best_config": "sentence_transformer_none"
+}

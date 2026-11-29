@@ -1,0 +1,42 @@
+{
+  "cv3_macro_f1": 0.4886,
+  "cv3_accuracy": 0.5397,
+  "cv9_macro_f1": 0.2454,
+  "cv9_accuracy": 0.2744,
+  "best_setting": "类别加权",
+  "best_model": "九类硬聚合",
+  "best_macro_f1": 0.4471,
+  "best_accuracy": 0.5942,
+  "flat3_noweight": {
+    "accuracy": 0.6331,
+    "macro_f1": 0.4373
+  },
+  "top_amb_to_cr": [
+    {
+      "evasion_label": "Implicit",
+      "判为CR": 0.332
+    },
+    {
+      "evasion_label": "Partial/half-answer",
+      "判为CR": 0.2911
+    },
+    {
+      "evasion_label": "General",
+      "判为CR": 0.2902
+    }
+  ],
+  "cnr_recall_by_fine": [
+    {
+      "evasion_label": "Clarification",
+      "判为CNR": 0.5543
+    },
+    {
+      "evasion_label": "Declining to answer",
+      "判为CNR": 0.4621
+    },
+    {
+      "evasion_label": "Claims ignorance",
+      "判为CNR": 0.4202
+    }
+  ]
+}

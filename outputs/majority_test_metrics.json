@@ -1,0 +1,8 @@
+{
+  "model": "Majority class baseline (DummyClassifier most_frequent)",
+  "majority_class": "Ambivalent",
+  "accuracy": 0.6688311688311688,
+  "macro_precision": 0.22294372294372292,
+  "macro_recall": 0.3333333333333333,
+  "macro_f1": 0.26718547341115434
+}

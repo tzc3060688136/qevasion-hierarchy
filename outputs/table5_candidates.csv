@@ -1,0 +1,5 @@
+﻿误差类型,真实标签,预测标签,置信度,问题摘要,回答摘要
+A→CR,Ambivalent,Clear Reply,0.792,Can you continue to sustain the kind of level of spending th,"I would certainly hope so, because when you say, sustain the level of spending, "
+CR→A,Clear Reply,Ambivalent,0.782, Is a no-fly zone under consideration as an option?,"That is one of the options that we would be looking at. First, in terms of Libya"
+A→CNR,Ambivalent,Clear Non-Reply,0.865,"Is it now past the deadline, or do they still have more time",I thought you were going to ask me about the pig.
+CNR→A,Clear Non-Reply,Ambivalent,0.601,What is the connection between Iraq and the topic being disc,What did have to do with what?

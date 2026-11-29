@@ -1,0 +1,61 @@
+{
+  "eval_set": "GLUE QNLI validation (5463)",
+  "source_test_baseline": {
+    "accuracy": 0.5422,
+    "macro_f1": 0.43,
+    "note": "QEvasion 测试集，不可与下列数字相减"
+  },
+  "results": [
+    {
+      "setting": "迁移数据基线",
+      "detail": "QNLI TF-IDF + LR",
+      "accuracy": 0.6107,
+      "macro_precision": 0.6157,
+      "macro_recall": 0.6094,
+      "macro_f1": 0.6047
+    },
+    {
+      "setting": "直接迁移",
+      "detail": "固定编码器 + 余弦相似度，阈值 0.5",
+      "accuracy": 0.7,
+      "macro_precision": 0.7093,
+      "macro_recall": 0.7011,
+      "macro_f1": 0.6973
+    },
+    {
+      "setting": "适配后训练",
+      "detail": "QNLI 上重新训练分类头",
+      "accuracy": 0.7518,
+      "macro_precision": 0.7525,
+      "macro_recall": 0.752,
+      "macro_f1": 0.7517
+    }
+  ],
+  "s3_report": {
+    "entailment": {
+      "precision": 0.736140350877193,
+      "recall": 0.7764618800888231,
+      "f1-score": 0.7557636887608069,
+      "support": 2702.0
+    },
+    "not_entailment": {
+      "precision": 0.76884806735553,
+      "recall": 0.7276349148859109,
+      "f1-score": 0.7476739858578341,
+      "support": 2761.0
+    },
+    "accuracy": 0.7517847336628226,
+    "macro avg": {
+      "precision": 0.7524942091163616,
+      "recall": 0.7520483974873671,
+      "f1-score": 0.7517188373093204,
+      "support": 5463.0
+    },
+    "weighted avg": {
+      "precision": 0.7526708295879176,
+      "recall": 0.7517847336628226,
+      "f1-score": 0.7516751532098078,
+      "support": 5463.0
+    }
+  }
+}

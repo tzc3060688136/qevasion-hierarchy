@@ -1,0 +1,15 @@
+{
+  "test_president_empty": 308,
+  "test_title_empty": 308,
+  "test_n": 308,
+  "train_president_counts": {
+    "Donald J. Trump": 1325,
+    "Barack Obama": 1010,
+    "George W. Bush": 714,
+    "Joseph R. Biden": 399
+  },
+  "leakage_random_macro_f1": 0.5765,
+  "leakage_group_macro_f1": 0.5208,
+  "leakage_random_acc": 0.6174,
+  "leakage_group_acc": 0.6109
+}

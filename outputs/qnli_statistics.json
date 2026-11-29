@@ -1,0 +1,8 @@
+{
+  "train": 104743,
+  "validation": 5463,
+  "avg_question_len_train": 58.54,
+  "avg_sentence_len_train": 165.63,
+  "avg_question_len_valid": 58.93,
+  "avg_sentence_len_valid": 171.21
+}

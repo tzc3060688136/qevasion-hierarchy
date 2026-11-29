@@ -1,0 +1,10 @@
+﻿label,count,split
+Explicit,1052,train
+Dodging,706,train
+Implicit,488,train
+General,386,train
+Deflection,381,train
+Declining to answer,145,train
+Claims ignorance,119,train
+Clarification,92,train
+Partial/half-answer,79,train

@@ -1,0 +1,4 @@
+﻿model,n,accuracy,macro_f1,errors,A<->CR,A<->CR_share_of_errors,A_to_CR,CR_to_A,A<->CNR,CR<->CNR
+TF-IDF + LR,308,0.5422,0.43,141,109,0.773,56,53,20,12
+MiniLM + LR,308,0.6299,0.4355,114,87,0.7632,38,49,18,9
+改进模型,308,0.6688,0.5367,102,68,0.6667,27,41,25,9

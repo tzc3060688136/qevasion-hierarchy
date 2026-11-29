@@ -1,0 +1,17 @@
+# 环境
+.venv/
+__pycache__/
+*.pyc
+
+# 大体积中间产物（可用 run_all.py 重新生成）
+outputs/*.npz
+outputs/*.joblib
+logs/
+
+# 本地缓存
+.cache/
+hf_cache/
+
+# 系统文件
+Thumbs.db
+.DS_Store

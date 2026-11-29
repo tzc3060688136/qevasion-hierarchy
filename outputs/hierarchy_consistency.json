@@ -1,0 +1,27 @@
+{
+  "n_fine": 9,
+  "n_cross_coarse": 0,
+  "min_fine_purity": 1.0,
+  "n_row_violations": 0,
+  "n_train": 3448,
+  "coarse_to_n_fine": {
+    "Clear Reply": 1,
+    "Ambivalent": 5,
+    "Clear Non-Reply": 3
+  },
+  "fine_to_coarse": {
+    "Explicit": "Clear Reply",
+    "Dodging": "Ambivalent",
+    "Implicit": "Ambivalent",
+    "General": "Ambivalent",
+    "Deflection": "Ambivalent",
+    "Declining to answer": "Clear Non-Reply",
+    "Claims ignorance": "Clear Non-Reply",
+    "Clarification": "Clear Non-Reply",
+    "Partial/half-answer": "Ambivalent"
+  },
+  "n_dup_groups": 76,
+  "n_dup_rows": 152,
+  "n_dup_coarse_conflict": 16,
+  "n_dup_fine_conflict": 40
+}

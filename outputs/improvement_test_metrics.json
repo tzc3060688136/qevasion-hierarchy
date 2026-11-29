@@ -1,0 +1,35 @@
+{
+  "accuracy": 0.6688311688311688,
+  "macro_precision": 0.5344879537079106,
+  "macro_recall": 0.5479220878684413,
+  "macro_f1": 0.5366505971120131,
+  "model": "TF-IDF + MiniLM pair features + structural features + balanced + bias",
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "feature_dimension": 121550,
+  "tfidf_vocab": 120000,
+  "pair_feature_dimension": 1536,
+  "struct_features": [
+    "log_answer_tokens",
+    "log_question_tokens",
+    "log_answer_question_ratio",
+    "question_content_coverage",
+    "answer_negation_ratio",
+    "answer_hedge_ratio",
+    "question_is_yes_no",
+    "coverage_in_answer_head",
+    "content_jaccard",
+    "answer_starts_with_yes_no",
+    "question_is_why_how",
+    "answer_first_person_ratio",
+    "answer_chars",
+    "question_chars"
+  ],
+  "class_weight": "balanced",
+  "C": 0.3,
+  "bias": {
+    "Ambivalent": 0.0,
+    "Clear Non-Reply": -0.2999999999999985,
+    "Clear Reply": -0.3999999999999986
+  },
+  "validation_macro_f1": 0.5638769732342634
+}

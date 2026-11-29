@@ -1,0 +1,3 @@
+﻿config,class_weight,feature_dimension,accuracy,macro_precision,macro_recall,macro_f1
+sentence_transformer_none,,1536,0.6425339366515838,0.5668417646834913,0.4594580135563742,0.4777551184305915
+sentence_transformer_balanced,balanced,1536,0.5429864253393665,0.45769081351101404,0.4862744207006502,0.46610267410870126

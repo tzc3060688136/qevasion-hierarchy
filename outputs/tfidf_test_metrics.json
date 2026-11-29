@@ -1,0 +1,9 @@
+{
+  "accuracy": 0.5422077922077922,
+  "macro_precision": 0.42356770301371355,
+  "macro_recall": 0.43812393913649056,
+  "macro_f1": 0.4299762288168085,
+  "model": "TF-IDF + Logistic Regression",
+  "best_config": "bigram_balanced",
+  "vocab_size": 121428
+}
