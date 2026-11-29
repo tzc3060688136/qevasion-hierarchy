@@ -315,7 +315,7 @@ for c in COARSE:
     ax.barh(order, vals, left=left, color=colors[c], label=c, edgecolor="white", linewidth=0.6)
     left += vals
 ax.set_xlabel("训练集样本数")
-ax.set_title("图4  九个细类到三个粗类的映射")
+ax.set_title("九个细类到三个粗类的映射")
 ax.legend(frameon=False, loc="lower right")
 ax.spines[["top", "right"]].set_visible(False)
 fig.tight_layout()
@@ -333,7 +333,7 @@ for col, c, lab in [("判为CR", CR, "判为 Clear Reply"),
     ax.barh(order2, vals, left=left, color=colors[c], label=lab, edgecolor="white", linewidth=0.6)
     left += vals
 ax.set_xlabel("分组交叉验证下三分类预测的占比（%）")
-ax.set_title("图5  细类在三分类模型里的去向")
+ax.set_title("细类在三分类模型里的去向")
 ax.set_xlim(0, 100)
 ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=3)
 ax.spines[["top", "right"]].set_visible(False)
