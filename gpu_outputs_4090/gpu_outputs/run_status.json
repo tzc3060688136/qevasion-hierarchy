@@ -1,0 +1,66 @@
+{
+  "mode": "max",
+  "total_minutes": 312.13,
+  "records": [
+    {
+      "tag": "[1/8] deberta_large_himtl (microsoft/deberta-v3-large, himtl)",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_sec": 3075.9
+    },
+    {
+      "tag": "[2/8] deberta_large_himtl_focal (microsoft/deberta-v3-large, himtl_focal)",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_sec": 3070.4
+    },
+    {
+      "tag": "[3/8] roberta_large_himtl (FacebookAI/roberta-large, himtl)",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_sec": 716.2
+    },
+    {
+      "tag": "[4/8] electra_large_himtl (google/electra-large-discriminator, himtl)",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_sec": 1126.6
+    },
+    {
+      "tag": "[5/8] deberta_base_himtl (microsoft/deberta-v3-base, himtl)",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_sec": 1124.4
+    },
+    {
+      "tag": "[6/8] deberta_large_flat3 (microsoft/deberta-v3-large, flat3)",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_sec": 3138.2
+    },
+    {
+      "tag": "[7/8] deberta_large_fine9 (microsoft/deberta-v3-large, fine9)",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_sec": 3110.3
+    },
+    {
+      "tag": "[8/8] deberta_large_himtl_plain (microsoft/deberta-v3-large, himtl_plain)",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_sec": 2853.7
+    },
+    {
+      "tag": "最终异构多模型 OOF 集成与三大指标汇总",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_sec": 46.1
+    },
+    {
+      "tag": "QNLI 4090 跨场景迁移微调",
+      "ok": true,
+      "returncode": 0,
+      "elapsed_sec": 415.7
+    }
+  ]
+}

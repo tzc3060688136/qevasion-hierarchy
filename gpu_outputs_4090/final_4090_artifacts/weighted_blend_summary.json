@@ -1,0 +1,60 @@
+{
+  "model": "ENSEMBLE_WeightedBlend (oof_bias)",
+  "oof_macro_f1": 0.6503,
+  "nested_cv_oof_macro_f1": 0.6314,
+  "weights": {
+    "deberta_base_himtl_fused": 0.0,
+    "deberta_large_himtl_fused": 0.6545,
+    "deberta_large_himtl_focal_fused": 0.1844,
+    "electra_large_himtl_fused": 0.1365,
+    "roberta_large_himtl_fused": 0.0,
+    "linear_tfidf_struct": 0.0245
+  },
+  "bias": [
+    0.08,
+    0.0,
+    0.0
+  ],
+  "test_metrics": {
+    "accuracy": 0.711038961038961,
+    "macro_precision": 0.621887978706317,
+    "macro_recall": 0.6927650221835132,
+    "macro_f1": 0.6465888775086911,
+    "Clear Reply_P": 0.5616438356164384,
+    "Clear Reply_R": 0.5189873417721519,
+    "Clear Reply_F1": 0.5394736842105263,
+    "Ambivalent_P": 0.8040201005025126,
+    "Ambivalent_R": 0.7766990291262136,
+    "Ambivalent_F1": 0.7901234567901234,
+    "Clear Non-Reply_P": 0.5,
+    "Clear Non-Reply_R": 0.782608695652174,
+    "Clear Non-Reply_F1": 0.6101694915254238
+  },
+  "confusion_matrix": [
+    [
+      41,
+      34,
+      4
+    ],
+    [
+      32,
+      160,
+      14
+    ],
+    [
+      0,
+      5,
+      18
+    ]
+  ],
+  "qnli_confusion_matrix": [
+    [
+      2559,
+      143
+    ],
+    [
+      176,
+      2585
+    ]
+  ]
+}

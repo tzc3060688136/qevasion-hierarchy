@@ -1,0 +1,10 @@
+﻿evasion_label,coarse_gold,n,判为CR,判为Amb,判为CNR,正确率
+Explicit,Clear Reply,1052,0.5285,0.4572,0.0143,0.5285
+Dodging,Ambivalent,706,0.1317,0.7705,0.0977,0.7705
+Implicit,Ambivalent,488,0.2295,0.7336,0.0369,0.7336
+General,Ambivalent,386,0.1451,0.8109,0.044,0.8109
+Deflection,Ambivalent,381,0.1339,0.8451,0.021,0.8451
+Declining to answer,Clear Non-Reply,145,0.0414,0.3517,0.6069,0.6069
+Claims ignorance,Clear Non-Reply,119,0.042,0.4118,0.5462,0.5462
+Clarification,Clear Non-Reply,92,0.0217,0.2174,0.7609,0.7609
+Partial/half-answer,Ambivalent,79,0.1519,0.7595,0.0886,0.7595

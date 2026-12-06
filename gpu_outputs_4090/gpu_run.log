@@ -1,0 +1,541 @@
+==================================================================================
+QEvasion RTX 4090 极限冲分 & HiMTL 分层实验无人值守总控
+==================================================================================
+Python      : 3.10.14 (/opt/conda/bin/python)
+WorkDir     : /root/qevasion_4090_pack
+HF_ENDPOINT : https://hf-mirror.com
+PyTorch     : 2.2.2 | CUDA=True
+Transformers: 4.46.3
+GPU         : NVIDIA GeForce RTX 4090 (23.5 GB VRAM) | bf16=True
+磁盘可用空间 : 2075.4 GB
+==================================================================================
+
+>>> [START] [1/8] deberta_large_himtl (microsoft/deberta-v3-large, himtl)
+    CMD: /opt/conda/bin/python -u /root/qevasion_4090_pack/train_himtl_gpu.py --exp_name deberta_large_himtl --model_name microsoft/deberta-v3-large --mode himtl --max_length 640 --batch_size 4 --grad_accum 8 --lr 1.2e-05 --llrd 0.92 --epochs 5 --seed 42 --output_dir /root/qevasion_4090_pack/gpu_outputs --no_grad_ckpt --local_model_root /root/offline_models --local_dataset_dir /root/qevasion_ds
+[OFFLINE MODEL] microsoft/deberta-v3-large -> /root/offline_models/deberta-v3-large
+==========================================================================
+[EXP] deberta_large_himtl | model=/root/offline_models/deberta-v3-large | mode=himtl | max_len=640
+      device=cuda (bf16) | lr=1.2e-05 | bs=4x8 | epochs=5
+==========================================================================
+/opt/conda/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:561: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+正在编码 train(3448) / test(308)，use_rich_context=True，max_len=640...
+  [BUCKET] 平均真实长度 377 token，分桶后平均 padded 长度 383 token (省 40.1% 计算)
+  [Fold 0 | Ep 1/5] loss=2.1497 | val Macro-F1=0.4198 (CR=0.2838, CNR=0.2439)
+  [Fold 0 | Ep 2/5] loss=2.0000 | val Macro-F1=0.4652 (CR=0.2480, CNR=0.4000)
+  [Fold 0 | Ep 3/5] loss=1.8171 | val Macro-F1=0.6169 (CR=0.5088, CNR=0.5860)
+  [Fold 0 | Ep 4/5] loss=1.6341 | val Macro-F1=0.6475 (CR=0.5387, CNR=0.6176)
+  [Fold 0 | Ep 5/5] loss=1.5530 | val Macro-F1=0.6542 (CR=0.5669, CNR=0.6309)
+  [FOLD 0 DONE] best_ep=5, val_F1=0.6542, 耗时 611.0s
+  [Fold 1 | Ep 1/5] loss=2.1374 | val Macro-F1=0.3904 (CR=0.1388, CNR=0.2979)
+  [Fold 1 | Ep 2/5] loss=1.9915 | val Macro-F1=0.5237 (CR=0.3771, CNR=0.5212)
+  [Fold 1 | Ep 3/5] loss=1.7818 | val Macro-F1=0.6187 (CR=0.5063, CNR=0.6308)
+  [Fold 1 | Ep 4/5] loss=1.6054 | val Macro-F1=0.6113 (CR=0.5065, CNR=0.6154)
+  [Fold 1 | Ep 5/5] loss=1.5294 | val Macro-F1=0.6207 (CR=0.5166, CNR=0.6259)
+  [FOLD 1 DONE] best_ep=5, val_F1=0.6207, 耗时 616.5s
+  [Fold 2 | Ep 1/5] loss=2.1246 | val Macro-F1=0.3950 (CR=0.0364, CNR=0.3974)
+  [Fold 2 | Ep 2/5] loss=1.9699 | val Macro-F1=0.4801 (CR=0.1587, CNR=0.5289)
+  [Fold 2 | Ep 3/5] loss=1.7269 | val Macro-F1=0.5809 (CR=0.5138, CNR=0.5605)
+  [Fold 2 | Ep 4/5] loss=1.5572 | val Macro-F1=0.5970 (CR=0.5276, CNR=0.5496)
+  [Fold 2 | Ep 5/5] loss=1.4732 | val Macro-F1=0.6072 (CR=0.5519, CNR=0.5496)
+  [FOLD 2 DONE] best_ep=5, val_F1=0.6072, 耗时 605.4s
+  [Fold 3 | Ep 1/5] loss=2.1054 | val Macro-F1=0.3065 (CR=0.0092, CNR=0.1732)
+  [Fold 3 | Ep 2/5] loss=1.9597 | val Macro-F1=0.5314 (CR=0.2713, CNR=0.5750)
+  [Fold 3 | Ep 3/5] loss=1.7129 | val Macro-F1=0.6601 (CR=0.5806, CNR=0.6494)
+  [Fold 3 | Ep 4/5] loss=1.5448 | val Macro-F1=0.6641 (CR=0.5635, CNR=0.6579)
+  [Fold 3 | Ep 5/5] loss=1.4602 | val Macro-F1=0.6705 (CR=0.5738, CNR=0.6622)
+  [FOLD 3 DONE] best_ep=5, val_F1=0.6705, 耗时 617.7s
+  [Fold 4 | Ep 1/5] loss=2.1346 | val Macro-F1=0.3926 (CR=0.0711, CNR=0.3333)
+  [Fold 4 | Ep 2/5] loss=1.9743 | val Macro-F1=0.5077 (CR=0.2568, CNR=0.5235)
+  [Fold 4 | Ep 3/5] loss=1.7523 | val Macro-F1=0.6011 (CR=0.4783, CNR=0.5750)
+  [Fold 4 | Ep 4/5] loss=1.5929 | val Macro-F1=0.6240 (CR=0.5313, CNR=0.5714)
+  [Fold 4 | Ep 5/5] loss=1.5202 | val Macro-F1=0.6219 (CR=0.5424, CNR=0.5769)
+  [FOLD 4 DONE] best_ep=4, val_F1=0.6240, 耗时 614.1s
+
+[SUMMARY] deberta_large_himtl 已写出 /root/qevasion_4090_pack/gpu_outputs/deberta_large_himtl/summary.json
+  head3_raw                    | OOF_F1=0.6310 | TEST Acc=0.6916 Macro-F1=0.6282 (CR=0.5375, Amb=0.7708, CNR=0.5763)
+  head3_oof_bias               | OOF_F1=0.6344 | TEST Acc=0.6981 Macro-F1=0.6298 (CR=0.5229, Amb=0.7802, CNR=0.5862)
+  himtl_tree_fused_raw         | OOF_F1=0.6374 | TEST Acc=0.6883 Macro-F1=0.6078 (CR=0.4571, Amb=0.7799, CNR=0.5862)
+  himtl_tree_fused_oof_bias    | OOF_F1=0.6403 | TEST Acc=0.6851 Macro-F1=0.6035 (CR=0.4571, Amb=0.7770, CNR=0.5763)
+<<< [OK] [1/8] deberta_large_himtl (microsoft/deberta-v3-large, himtl) | 耗时 3075.9s
+
+>>> [START] [2/8] deberta_large_himtl_focal (microsoft/deberta-v3-large, himtl_focal)
+    CMD: /opt/conda/bin/python -u /root/qevasion_4090_pack/train_himtl_gpu.py --exp_name deberta_large_himtl_focal --model_name microsoft/deberta-v3-large --mode himtl_focal --max_length 640 --batch_size 4 --grad_accum 8 --lr 1.2e-05 --llrd 0.92 --epochs 5 --seed 2025 --output_dir /root/qevasion_4090_pack/gpu_outputs --no_grad_ckpt --local_model_root /root/offline_models --local_dataset_dir /root/qevasion_ds
+[OFFLINE MODEL] microsoft/deberta-v3-large -> /root/offline_models/deberta-v3-large
+==========================================================================
+[EXP] deberta_large_himtl_focal | model=/root/offline_models/deberta-v3-large | mode=himtl_focal | max_len=640
+      device=cuda (bf16) | lr=1.2e-05 | bs=4x8 | epochs=5
+==========================================================================
+/opt/conda/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:561: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+正在编码 train(3448) / test(308)，use_rich_context=True，max_len=640...
+  [BUCKET] 平均真实长度 377 token，分桶后平均 padded 长度 383 token (省 40.1% 计算)
+  [Fold 0 | Ep 1/5] loss=1.1019 | val Macro-F1=0.4429 (CR=0.2500, CNR=0.3418)
+  [Fold 0 | Ep 2/5] loss=0.9401 | val Macro-F1=0.4837 (CR=0.2353, CNR=0.4766)
+  [Fold 0 | Ep 3/5] loss=0.7805 | val Macro-F1=0.5637 (CR=0.3985, CNR=0.5411)
+  [Fold 0 | Ep 4/5] loss=0.6816 | val Macro-F1=0.6191 (CR=0.4832, CNR=0.5882)
+  [Fold 0 | Ep 5/5] loss=0.6295 | val Macro-F1=0.6313 (CR=0.5017, CNR=0.5986)
+  [FOLD 0 DONE] best_ep=5, val_F1=0.6313, 耗时 610.6s
+  [Fold 1 | Ep 1/5] loss=1.0891 | val Macro-F1=0.3405 (CR=0.2612, CNR=0.0250)
+  [Fold 1 | Ep 2/5] loss=0.9615 | val Macro-F1=0.5195 (CR=0.3356, CNR=0.5096)
+  [Fold 1 | Ep 3/5] loss=0.7909 | val Macro-F1=0.6040 (CR=0.4737, CNR=0.5823)
+  [Fold 1 | Ep 4/5] loss=0.6763 | val Macro-F1=0.6209 (CR=0.5285, CNR=0.6043)
+  [Fold 1 | Ep 5/5] loss=0.6344 | val Macro-F1=0.6302 (CR=0.5234, CNR=0.6267)
+  [FOLD 1 DONE] best_ep=5, val_F1=0.6302, 耗时 614.6s
+  [Fold 2 | Ep 1/5] loss=1.0852 | val Macro-F1=0.4151 (CR=0.1964, CNR=0.3146)
+  [Fold 2 | Ep 2/5] loss=0.9220 | val Macro-F1=0.5406 (CR=0.3974, CNR=0.5029)
+  [Fold 2 | Ep 3/5] loss=0.7603 | val Macro-F1=0.5670 (CR=0.3904, CNR=0.5600)
+  [Fold 2 | Ep 4/5] loss=0.6613 | val Macro-F1=0.6355 (CR=0.5861, CNR=0.5714)
+  [Fold 2 | Ep 5/5] loss=0.6090 | val Macro-F1=0.6131 (CR=0.5269, CNR=0.5571)
+  [FOLD 2 DONE] best_ep=4, val_F1=0.6355, 耗时 603.1s
+  [Fold 3 | Ep 1/5] loss=1.1247 | val Macro-F1=0.3585 (CR=0.0092, CNR=0.3277)
+  [Fold 3 | Ep 2/5] loss=0.9671 | val Macro-F1=0.6068 (CR=0.4644, CNR=0.5977)
+  [Fold 3 | Ep 3/5] loss=0.7928 | val Macro-F1=0.6199 (CR=0.4371, CNR=0.6509)
+  [Fold 3 | Ep 4/5] loss=0.6765 | val Macro-F1=0.6483 (CR=0.5389, CNR=0.6456)
+  [Fold 3 | Ep 5/5] loss=0.6237 | val Macro-F1=0.6431 (CR=0.4970, CNR=0.6626)
+  [FOLD 3 DONE] best_ep=4, val_F1=0.6483, 耗时 617.6s
+  [Fold 4 | Ep 1/5] loss=1.1076 | val Macro-F1=0.3631 (CR=0.0000, CNR=0.3353)
+  [Fold 4 | Ep 2/5] loss=0.9477 | val Macro-F1=0.5461 (CR=0.3026, CNR=0.5735)
+  [Fold 4 | Ep 3/5] loss=0.7797 | val Macro-F1=0.5277 (CR=0.2688, CNR=0.5682)
+  [Fold 4 | Ep 4/5] loss=0.6748 | val Macro-F1=0.5691 (CR=0.3559, CNR=0.6000)
+  [Fold 4 | Ep 5/5] loss=0.6307 | val Macro-F1=0.5701 (CR=0.3668, CNR=0.5921)
+  [FOLD 4 DONE] best_ep=5, val_F1=0.5701, 耗时 613.4s
+
+[SUMMARY] deberta_large_himtl_focal 已写出 /root/qevasion_4090_pack/gpu_outputs/deberta_large_himtl_focal/summary.json
+  head3_raw                    | OOF_F1=0.6309 | TEST Acc=0.6494 Macro-F1=0.5984 (CR=0.4785, Amb=0.7320, CNR=0.5846)
+  head3_oof_bias               | OOF_F1=0.6350 | TEST Acc=0.6526 Macro-F1=0.6004 (CR=0.4815, Amb=0.7352, CNR=0.5846)
+  himtl_tree_fused_raw         | OOF_F1=0.6327 | TEST Acc=0.6623 Macro-F1=0.6067 (CR=0.4906, Amb=0.7449, CNR=0.5846)
+  himtl_tree_fused_oof_bias    | OOF_F1=0.6342 | TEST Acc=0.6623 Macro-F1=0.6087 (CR=0.4875, Amb=0.7449, CNR=0.5938)
+<<< [OK] [2/8] deberta_large_himtl_focal (microsoft/deberta-v3-large, himtl_focal) | 耗时 3070.4s
+
+>>> [START] [3/8] roberta_large_himtl (FacebookAI/roberta-large, himtl)
+    CMD: /opt/conda/bin/python -u /root/qevasion_4090_pack/train_himtl_gpu.py --exp_name roberta_large_himtl --model_name FacebookAI/roberta-large --mode himtl --max_length 512 --batch_size 8 --grad_accum 4 --lr 1.2e-05 --llrd 0.92 --epochs 5 --seed 42 --output_dir /root/qevasion_4090_pack/gpu_outputs --no_grad_ckpt --local_model_root /root/offline_models --local_dataset_dir /root/qevasion_ds
+[OFFLINE MODEL] FacebookAI/roberta-large -> /root/offline_models/roberta-large
+==========================================================================
+[EXP] roberta_large_himtl | model=/root/offline_models/roberta-large | mode=himtl | max_len=512
+      device=cuda (bf16) | lr=1.2e-05 | bs=8x4 | epochs=5
+==========================================================================
+正在编码 train(3448) / test(308)，use_rich_context=True，max_len=512...
+Token indices sequence length is longer than the specified maximum sequence length for this model (565 > 512). Running this sequence through the model will result in indexing errors
+  [BUCKET] 平均真实长度 333 token，分桶后平均 padded 长度 340 token (省 46.9% 计算)
+Some weights of RobertaModel were not initialized from the model checkpoint at /root/offline_models/roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+  [Fold 0 | Ep 1/5] loss=2.1724 | val Macro-F1=0.2882 (CR=0.0000, CNR=0.1154)
+  [Fold 0 | Ep 2/5] loss=2.0543 | val Macro-F1=0.3733 (CR=0.0841, CNR=0.2876)
+  [Fold 0 | Ep 3/5] loss=1.8775 | val Macro-F1=0.5870 (CR=0.5486, CNR=0.5622)
+  [Fold 0 | Ep 4/5] loss=1.6731 | val Macro-F1=0.6204 (CR=0.5283, CNR=0.5977)
+  [Fold 0 | Ep 5/5] loss=1.5829 | val Macro-F1=0.6198 (CR=0.5291, CNR=0.5976)
+  [FOLD 0 DONE] best_ep=4, val_F1=0.6204, 耗时 143.4s
+Some weights of RobertaModel were not initialized from the model checkpoint at /root/offline_models/roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+  [Fold 1 | Ep 1/5] loss=2.1577 | val Macro-F1=0.3138 (CR=0.0000, CNR=0.2105)
+  [Fold 1 | Ep 2/5] loss=2.0382 | val Macro-F1=0.4267 (CR=0.2971, CNR=0.2927)
+  [Fold 1 | Ep 3/5] loss=1.8424 | val Macro-F1=0.5375 (CR=0.3624, CNR=0.5000)
+  [Fold 1 | Ep 4/5] loss=1.6569 | val Macro-F1=0.5807 (CR=0.4918, CNR=0.5197)
+  [Fold 1 | Ep 5/5] loss=1.5762 | val Macro-F1=0.5810 (CR=0.4958, CNR=0.5180)
+  [FOLD 1 DONE] best_ep=5, val_F1=0.5810, 耗时 140.9s
+Some weights of RobertaModel were not initialized from the model checkpoint at /root/offline_models/roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+  [Fold 2 | Ep 1/5] loss=2.1933 | val Macro-F1=0.3513 (CR=0.0000, CNR=0.3040)
+  [Fold 2 | Ep 2/5] loss=2.0520 | val Macro-F1=0.3858 (CR=0.0184, CNR=0.3860)
+  [Fold 2 | Ep 3/5] loss=1.8459 | val Macro-F1=0.5575 (CR=0.3746, CNR=0.5455)
+  [Fold 2 | Ep 4/5] loss=1.6333 | val Macro-F1=0.5919 (CR=0.4848, CNR=0.5391)
+  [Fold 2 | Ep 5/5] loss=1.5561 | val Macro-F1=0.6017 (CR=0.5000, CNR=0.5672)
+  [FOLD 2 DONE] best_ep=5, val_F1=0.6017, 耗时 140.3s
+Some weights of RobertaModel were not initialized from the model checkpoint at /root/offline_models/roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+  [Fold 3 | Ep 1/5] loss=2.1810 | val Macro-F1=0.3256 (CR=0.0769, CNR=0.1639)
+  [Fold 3 | Ep 2/5] loss=2.0444 | val Macro-F1=0.4178 (CR=0.2333, CNR=0.3048)
+  [Fold 3 | Ep 3/5] loss=1.8659 | val Macro-F1=0.5532 (CR=0.4462, CNR=0.5393)
+  [Fold 3 | Ep 4/5] loss=1.6534 | val Macro-F1=0.5648 (CR=0.4348, CNR=0.5414)
+  [Fold 3 | Ep 5/5] loss=1.5663 | val Macro-F1=0.5732 (CR=0.4563, CNR=0.5444)
+  [FOLD 3 DONE] best_ep=5, val_F1=0.5732, 耗时 140.7s
+Some weights of RobertaModel were not initialized from the model checkpoint at /root/offline_models/roberta-large and are newly initialized: ['roberta.pooler.dense.bias', 'roberta.pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+  [Fold 4 | Ep 1/5] loss=2.2032 | val Macro-F1=0.3608 (CR=0.0000, CNR=0.3172)
+  [Fold 4 | Ep 2/5] loss=2.0635 | val Macro-F1=0.4074 (CR=0.1156, CNR=0.3737)
+  [Fold 4 | Ep 3/5] loss=1.8319 | val Macro-F1=0.5664 (CR=0.4685, CNR=0.5078)
+  [Fold 4 | Ep 4/5] loss=1.6677 | val Macro-F1=0.6134 (CR=0.4871, CNR=0.5926)
+  [Fold 4 | Ep 5/5] loss=1.5965 | val Macro-F1=0.6069 (CR=0.5151, CNR=0.5644)
+  [FOLD 4 DONE] best_ep=4, val_F1=0.6134, 耗时 141.0s
+
+[SUMMARY] roberta_large_himtl 已写出 /root/qevasion_4090_pack/gpu_outputs/roberta_large_himtl/summary.json
+  head3_raw                    | OOF_F1=0.5909 | TEST Acc=0.6851 Macro-F1=0.5969 (CR=0.4714, Amb=0.7797, CNR=0.5397)
+  head3_oof_bias               | OOF_F1=0.6016 | TEST Acc=0.7013 Macro-F1=0.5783 (CR=0.4426, Amb=0.8009, CNR=0.4912)
+  himtl_tree_fused_raw         | OOF_F1=0.5984 | TEST Acc=0.6981 Macro-F1=0.5922 (CR=0.4651, Amb=0.7953, CNR=0.5161)
+  himtl_tree_fused_oof_bias    | OOF_F1=0.6013 | TEST Acc=0.7175 Macro-F1=0.6230 (CR=0.4812, Amb=0.8046, CNR=0.5833)
+<<< [OK] [3/8] roberta_large_himtl (FacebookAI/roberta-large, himtl) | 耗时 716.2s
+
+>>> [START] [4/8] electra_large_himtl (google/electra-large-discriminator, himtl)
+    CMD: /opt/conda/bin/python -u /root/qevasion_4090_pack/train_himtl_gpu.py --exp_name electra_large_himtl --model_name google/electra-large-discriminator --mode himtl --max_length 512 --batch_size 8 --grad_accum 4 --lr 3e-05 --llrd 0.9 --epochs 5 --seed 42 --output_dir /root/qevasion_4090_pack/gpu_outputs --no_grad_ckpt --local_model_root /root/offline_models --local_dataset_dir /root/qevasion_ds
+[OFFLINE MODEL] google/electra-large-discriminator -> /root/offline_models/electra-large-discriminator
+==========================================================================
+[EXP] electra_large_himtl | model=/root/offline_models/electra-large-discriminator | mode=himtl | max_len=512
+      device=cuda (bf16) | lr=3e-05 | bs=8x4 | epochs=5
+==========================================================================
+正在编码 train(3448) / test(308)，use_rich_context=True，max_len=512...
+Token indices sequence length is longer than the specified maximum sequence length for this model (594 > 512). Running this sequence through the model will result in indexing errors
+  [BUCKET] 平均真实长度 338 token，分桶后平均 padded 长度 344 token (省 46.2% 计算)
+  [Fold 0 | Ep 1/5] loss=2.1448 | val Macro-F1=0.3924 (CR=0.1345, CNR=0.2958)
+  [Fold 0 | Ep 2/5] loss=1.9662 | val Macro-F1=0.5843 (CR=0.5176, CNR=0.5444)
+  [Fold 0 | Ep 3/5] loss=1.7139 | val Macro-F1=0.5972 (CR=0.5355, CNR=0.5600)
+  [Fold 0 | Ep 4/5] loss=1.5231 | val Macro-F1=0.6307 (CR=0.5455, CNR=0.5755)
+  [Fold 0 | Ep 5/5] loss=1.3838 | val Macro-F1=0.6362 (CR=0.6064, CNR=0.5517)
+  [FOLD 0 DONE] best_ep=5, val_F1=0.6362, 耗时 225.7s
+  [Fold 1 | Ep 1/5] loss=2.1464 | val Macro-F1=0.4196 (CR=0.2302, CNR=0.3420)
+  [Fold 1 | Ep 2/5] loss=1.9033 | val Macro-F1=0.5478 (CR=0.3554, CNR=0.5614)
+  [Fold 1 | Ep 3/5] loss=1.6280 | val Macro-F1=0.6046 (CR=0.4894, CNR=0.5630)
+  [Fold 1 | Ep 4/5] loss=1.3687 | val Macro-F1=0.6318 (CR=0.5932, CNR=0.6014)
+  [Fold 1 | Ep 5/5] loss=1.2320 | val Macro-F1=0.6267 (CR=0.5741, CNR=0.5857)
+  [FOLD 1 DONE] best_ep=4, val_F1=0.6318, 耗时 222.9s
+  [Fold 2 | Ep 1/5] loss=2.1657 | val Macro-F1=0.3670 (CR=0.0000, CNR=0.3692)
+  [Fold 2 | Ep 2/5] loss=1.9728 | val Macro-F1=0.5659 (CR=0.3369, CNR=0.6027)
+  [Fold 2 | Ep 3/5] loss=1.7079 | val Macro-F1=0.6210 (CR=0.5179, CNR=0.6099)
+  [Fold 2 | Ep 4/5] loss=1.4869 | val Macro-F1=0.6105 (CR=0.5714, CNR=0.5422)
+  [Fold 2 | Ep 5/5] loss=1.3293 | val Macro-F1=0.6290 (CR=0.5978, CNR=0.5594)
+  [FOLD 2 DONE] best_ep=5, val_F1=0.6290, 耗时 220.4s
+  [Fold 3 | Ep 1/5] loss=2.1694 | val Macro-F1=0.3282 (CR=0.0183, CNR=0.2268)
+  [Fold 3 | Ep 2/5] loss=1.9086 | val Macro-F1=0.5713 (CR=0.4591, CNR=0.5652)
+  [Fold 3 | Ep 3/5] loss=1.7086 | val Macro-F1=0.6205 (CR=0.5215, CNR=0.5960)
+  [Fold 3 | Ep 4/5] loss=1.4735 | val Macro-F1=0.6103 (CR=0.5612, CNR=0.5167)
+  [Fold 3 | Ep 5/5] loss=1.3375 | val Macro-F1=0.5973 (CR=0.5806, CNR=0.4786)
+  [FOLD 3 DONE] best_ep=3, val_F1=0.6205, 耗时 223.7s
+  [Fold 4 | Ep 1/5] loss=2.1874 | val Macro-F1=0.3563 (CR=0.0000, CNR=0.3158)
+  [Fold 4 | Ep 2/5] loss=1.9689 | val Macro-F1=0.5133 (CR=0.2008, CNR=0.5625)
+  [Fold 4 | Ep 3/5] loss=1.7265 | val Macro-F1=0.5910 (CR=0.4714, CNR=0.5455)
+  [Fold 4 | Ep 4/5] loss=1.5417 | val Macro-F1=0.6363 (CR=0.5439, CNR=0.5882)
+  [Fold 4 | Ep 5/5] loss=1.4181 | val Macro-F1=0.6284 (CR=0.5656, CNR=0.5694)
+  [FOLD 4 DONE] best_ep=4, val_F1=0.6363, 耗时 223.1s
+
+[SUMMARY] electra_large_himtl 已写出 /root/qevasion_4090_pack/gpu_outputs/electra_large_himtl/summary.json
+  head3_raw                    | OOF_F1=0.6266 | TEST Acc=0.6364 Macro-F1=0.5830 (CR=0.5445, Amb=0.7046, CNR=0.5000)
+  head3_oof_bias               | OOF_F1=0.6382 | TEST Acc=0.6526 Macro-F1=0.5841 (CR=0.5311, Amb=0.7306, CNR=0.4906)
+  himtl_tree_fused_raw         | OOF_F1=0.6341 | TEST Acc=0.6656 Macro-F1=0.5905 (CR=0.5465, Amb=0.7436, CNR=0.4815)
+  himtl_tree_fused_oof_bias    | OOF_F1=0.6371 | TEST Acc=0.6851 Macro-F1=0.5995 (CR=0.5465, Amb=0.7643, CNR=0.4878)
+<<< [OK] [4/8] electra_large_himtl (google/electra-large-discriminator, himtl) | 耗时 1126.6s
+
+>>> [START] [5/8] deberta_base_himtl (microsoft/deberta-v3-base, himtl)
+    CMD: /opt/conda/bin/python -u /root/qevasion_4090_pack/train_himtl_gpu.py --exp_name deberta_base_himtl --model_name microsoft/deberta-v3-base --mode himtl --max_length 640 --batch_size 8 --grad_accum 4 --lr 2e-05 --llrd 0.92 --epochs 5 --seed 42 --output_dir /root/qevasion_4090_pack/gpu_outputs --no_grad_ckpt --local_model_root /root/offline_models --local_dataset_dir /root/qevasion_ds
+[OFFLINE MODEL] microsoft/deberta-v3-base -> /root/offline_models/deberta-v3-base
+==========================================================================
+[EXP] deberta_base_himtl | model=/root/offline_models/deberta-v3-base | mode=himtl | max_len=640
+      device=cuda (bf16) | lr=2e-05 | bs=8x4 | epochs=5
+==========================================================================
+/opt/conda/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:561: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+正在编码 train(3448) / test(308)，use_rich_context=True，max_len=640...
+  [BUCKET] 平均真实长度 377 token，分桶后平均 padded 长度 385 token (省 39.8% 计算)
+  [Fold 0 | Ep 1/5] loss=2.2111 | val Macro-F1=0.3614 (CR=0.0000, CNR=0.3426)
+  [Fold 0 | Ep 2/5] loss=2.0232 | val Macro-F1=0.4960 (CR=0.2645, CNR=0.4645)
+  [Fold 0 | Ep 3/5] loss=1.8166 | val Macro-F1=0.6026 (CR=0.4786, CNR=0.5816)
+  [Fold 0 | Ep 4/5] loss=1.6661 | val Macro-F1=0.5863 (CR=0.5195, CNR=0.5181)
+  [Fold 0 | Ep 5/5] loss=1.5911 | val Macro-F1=0.5916 (CR=0.5081, CNR=0.5342)
+  [FOLD 0 DONE] best_ep=3, val_F1=0.6026, 耗时 222.3s
+  [Fold 1 | Ep 1/5] loss=2.1417 | val Macro-F1=0.4098 (CR=0.1673, CNR=0.3307)
+  [Fold 1 | Ep 2/5] loss=1.9296 | val Macro-F1=0.5563 (CR=0.4509, CNR=0.5246)
+  [Fold 1 | Ep 3/5] loss=1.7275 | val Macro-F1=0.6032 (CR=0.4601, CNR=0.6065)
+  [Fold 1 | Ep 4/5] loss=1.5993 | val Macro-F1=0.6225 (CR=0.5201, CNR=0.6144)
+  [Fold 1 | Ep 5/5] loss=1.5427 | val Macro-F1=0.6217 (CR=0.5193, CNR=0.6065)
+  [FOLD 1 DONE] best_ep=4, val_F1=0.6225, 耗时 223.2s
+  [Fold 2 | Ep 1/5] loss=2.1699 | val Macro-F1=0.3566 (CR=0.0533, CNR=0.2653)
+  [Fold 2 | Ep 2/5] loss=1.9967 | val Macro-F1=0.5013 (CR=0.2061, CNR=0.5512)
+  [Fold 2 | Ep 3/5] loss=1.7638 | val Macro-F1=0.5726 (CR=0.4808, CNR=0.5283)
+  [Fold 2 | Ep 4/5] loss=1.6248 | val Macro-F1=0.5819 (CR=0.4820, CNR=0.5385)
+  [Fold 2 | Ep 5/5] loss=1.5552 | val Macro-F1=0.5770 (CR=0.4831, CNR=0.5352)
+  [FOLD 2 DONE] best_ep=4, val_F1=0.5819, 耗时 218.1s
+  [Fold 3 | Ep 1/5] loss=2.1877 | val Macro-F1=0.3199 (CR=0.0183, CNR=0.2051)
+  [Fold 3 | Ep 2/5] loss=1.9651 | val Macro-F1=0.4628 (CR=0.3221, CNR=0.3226)
+  [Fold 3 | Ep 3/5] loss=1.7814 | val Macro-F1=0.6009 (CR=0.4082, CNR=0.6197)
+  [Fold 3 | Ep 4/5] loss=1.6272 | val Macro-F1=0.6087 (CR=0.4630, CNR=0.6000)
+  [Fold 3 | Ep 5/5] loss=1.5493 | val Macro-F1=0.6058 (CR=0.4959, CNR=0.5860)
+  [FOLD 3 DONE] best_ep=4, val_F1=0.6087, 耗时 225.7s
+  [Fold 4 | Ep 1/5] loss=2.1678 | val Macro-F1=0.3872 (CR=0.4772, CNR=0.2857)
+  [Fold 4 | Ep 2/5] loss=2.0222 | val Macro-F1=0.4387 (CR=0.1288, CNR=0.4545)
+  [Fold 4 | Ep 3/5] loss=1.8064 | val Macro-F1=0.5520 (CR=0.4407, CNR=0.5161)
+  [Fold 4 | Ep 4/5] loss=1.6606 | val Macro-F1=0.5560 (CR=0.4510, CNR=0.5027)
+  [Fold 4 | Ep 5/5] loss=1.5754 | val Macro-F1=0.5828 (CR=0.4642, CNR=0.5542)
+  [FOLD 4 DONE] best_ep=5, val_F1=0.5828, 耗时 224.5s
+
+[SUMMARY] deberta_base_himtl 已写出 /root/qevasion_4090_pack/gpu_outputs/deberta_base_himtl/summary.json
+  head3_raw                    | OOF_F1=0.5987 | TEST Acc=0.6656 Macro-F1=0.5785 (CR=0.4658, Amb=0.7617, CNR=0.5079)
+  head3_oof_bias               | OOF_F1=0.6036 | TEST Acc=0.6623 Macro-F1=0.5784 (CR=0.4698, Amb=0.7574, CNR=0.5079)
+  himtl_tree_fused_raw         | OOF_F1=0.6013 | TEST Acc=0.6786 Macro-F1=0.5693 (CR=0.4094, Amb=0.7822, CNR=0.5161)
+  himtl_tree_fused_oof_bias    | OOF_F1=0.6026 | TEST Acc=0.6851 Macro-F1=0.5797 (CR=0.4462, Amb=0.7849, CNR=0.5079)
+<<< [OK] [5/8] deberta_base_himtl (microsoft/deberta-v3-base, himtl) | 耗时 1124.4s
+
+[CHECKPOINT] 第一梯队主力模型已完成，先执行阶段性集成并打包备份...
+
+>>> [START] 阶段性 OOF 集成与评估
+    CMD: /opt/conda/bin/python -u /root/qevasion_4090_pack/train_ensemble_and_eval.py --output_dir /root/qevasion_4090_pack/gpu_outputs --local_dataset_dir /root/qevasion_ds
+正在生成 5 折全文 TF-IDF + 结构特征互补分支...
+
+==================================================================================
+4090 全部实验总榜（重点指标：Macro-F1 | Clear Reply F1 | Clear Non-Reply F1）
+==================================================================================
+                         exp                   variant  oof_macro_f1  test_macro_f1  CR_F1  CNR_F1  Amb_F1  test_acc
+      ENSEMBLE_WeightedBlend                  oof_bias        0.6516         0.6466 0.5395  0.6102  0.7901    0.7110
+      ENSEMBLE_WeightedBlend                       raw        0.6509         0.6332 0.5000  0.6102  0.7893    0.7045
+         deberta_large_himtl            head3_oof_bias        0.6344         0.6298 0.5229  0.5862  0.7802    0.6981
+         deberta_large_himtl                 head3_raw        0.6310         0.6282 0.5375  0.5763  0.7708    0.6916
+        ENSEMBLE_GeoLogBlend                  oof_bias        0.6584         0.6262 0.5139  0.5714  0.7933    0.7078
+         roberta_large_himtl himtl_tree_fused_oof_bias        0.6013         0.6230 0.4812  0.5833  0.8046    0.7175
+ENSEMBLE_HierarchyStackingLR                  oof_bias        0.6476         0.6127 0.5096  0.5667  0.7619    0.6786
+   deberta_large_himtl_focal himtl_tree_fused_oof_bias        0.6342         0.6087 0.4875  0.5938  0.7449    0.6623
+         deberta_large_himtl      himtl_tree_fused_raw        0.6374         0.6078 0.4571  0.5862  0.7799    0.6883
+   deberta_large_himtl_focal      himtl_tree_fused_raw        0.6327         0.6067 0.4906  0.5846  0.7449    0.6623
+         deberta_large_himtl himtl_tree_fused_oof_bias        0.6403         0.6035 0.4571  0.5763  0.7770    0.6851
+   deberta_large_himtl_focal            head3_oof_bias        0.6350         0.6004 0.4815  0.5846  0.7352    0.6526
+         electra_large_himtl himtl_tree_fused_oof_bias        0.6371         0.5995 0.5465  0.4878  0.7643    0.6851
+   deberta_large_himtl_focal                 head3_raw        0.6309         0.5984 0.4785  0.5846  0.7320    0.6494
+         roberta_large_himtl                 head3_raw        0.5909         0.5969 0.4714  0.5397  0.7797    0.6851
+         roberta_large_himtl      himtl_tree_fused_raw        0.5984         0.5922 0.4651  0.5161  0.7953    0.6981
+         electra_large_himtl      himtl_tree_fused_raw        0.6341         0.5905 0.5465  0.4815  0.7436    0.6656
+         electra_large_himtl            head3_oof_bias        0.6382         0.5841 0.5311  0.4906  0.7306    0.6526
+         electra_large_himtl                 head3_raw        0.6266         0.5830 0.5445  0.5000  0.7046    0.6364
+          deberta_base_himtl himtl_tree_fused_oof_bias        0.6026         0.5797 0.4462  0.5079  0.7849    0.6851
+          deberta_base_himtl                 head3_raw        0.5987         0.5785 0.4658  0.5079  0.7617    0.6656
+          deberta_base_himtl            head3_oof_bias        0.6036         0.5784 0.4698  0.5079  0.7574    0.6623
+         roberta_large_himtl            head3_oof_bias        0.6016         0.5783 0.4426  0.4912  0.8009    0.7013
+          deberta_base_himtl      himtl_tree_fused_raw        0.6013         0.5693 0.4094  0.5161  0.7822    0.6786
+   linear_tfidf_struct_5fold                  oof_bias        0.5249         0.4823 0.4663  0.2162  0.7644    0.6526
+
+==================================================================================
+按严格 OOF 选出的最终模型：ENSEMBLE_GeoLogBlend_bias (OOF Macro-F1 = 0.6584)
+>>> 三大核心指标 | Macro-F1 = 0.6262 | Clear Reply F1 = 0.5139 | Clear Non-Reply F1 = 0.5714
+    (辅助指标 Accuracy = 0.7078, Ambivalent F1 = 0.7933)
+线性概率集成权重： {'deberta_base_himtl_fused': 0.0, 'deberta_large_himtl_fused': 0.6545, 'deberta_large_himtl_focal_fused': 0.1844, 'electra_large_himtl_fused': 0.1365, 'roberta_large_himtl_fused': 0.0, 'linear_tfidf_struct': 0.0245}
+几何平均集成权重： {'deberta_base_himtl_fused': 0.0, 'deberta_large_himtl_fused': 0.5389, 'deberta_large_himtl_focal_fused': 0.1857, 'electra_large_himtl_fused': 0.2375, 'roberta_large_himtl_fused': 0.0, 'linear_tfidf_struct': 0.0379}
+==================================================================================
+<<< [OK] 阶段性 OOF 集成与评估 | 耗时 49.9s
+[PACK] 已打包结果文件 -> /root/qevasion_4090_pack/gpu_outputs_pack.zip (2.43 MB)
+
+>>> [START] [6/8] deberta_large_flat3 (microsoft/deberta-v3-large, flat3)
+    CMD: /opt/conda/bin/python -u /root/qevasion_4090_pack/train_himtl_gpu.py --exp_name deberta_large_flat3 --model_name microsoft/deberta-v3-large --mode flat3 --max_length 640 --batch_size 4 --grad_accum 8 --lr 1.2e-05 --llrd 0.92 --epochs 5 --seed 42 --output_dir /root/qevasion_4090_pack/gpu_outputs --no_grad_ckpt --local_model_root /root/offline_models --local_dataset_dir /root/qevasion_ds
+[OFFLINE MODEL] microsoft/deberta-v3-large -> /root/offline_models/deberta-v3-large
+==========================================================================
+[EXP] deberta_large_flat3 | model=/root/offline_models/deberta-v3-large | mode=flat3 | max_len=640
+      device=cuda (bf16) | lr=1.2e-05 | bs=4x8 | epochs=5
+==========================================================================
+/opt/conda/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:561: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+正在编码 train(3448) / test(308)，use_rich_context=True，max_len=640...
+  [BUCKET] 平均真实长度 377 token，分桶后平均 padded 长度 383 token (省 40.1% 计算)
+  [Fold 0 | Ep 1/5] loss=1.0275 | val Macro-F1=0.4265 (CR=0.2653, CNR=0.2794)
+  [Fold 0 | Ep 2/5] loss=0.9593 | val Macro-F1=0.5108 (CR=0.3158, CNR=0.4722)
+  [Fold 0 | Ep 3/5] loss=0.8300 | val Macro-F1=0.5923 (CR=0.5374, CNR=0.5412)
+  [Fold 0 | Ep 4/5] loss=0.7103 | val Macro-F1=0.6415 (CR=0.5325, CNR=0.5984)
+  [Fold 0 | Ep 5/5] loss=0.6514 | val Macro-F1=0.6293 (CR=0.5592, CNR=0.6000)
+  [FOLD 0 DONE] best_ep=4, val_F1=0.6415, 耗时 615.3s
+  [Fold 1 | Ep 1/5] loss=1.0483 | val Macro-F1=0.4021 (CR=0.3683, CNR=0.2542)
+  [Fold 1 | Ep 2/5] loss=0.9491 | val Macro-F1=0.4984 (CR=0.4384, CNR=0.4824)
+  [Fold 1 | Ep 3/5] loss=0.8069 | val Macro-F1=0.6000 (CR=0.5671, CNR=0.6000)
+  [Fold 1 | Ep 4/5] loss=0.7058 | val Macro-F1=0.6022 (CR=0.5684, CNR=0.5769)
+  [Fold 1 | Ep 5/5] loss=0.6456 | val Macro-F1=0.6112 (CR=0.5815, CNR=0.5732)
+  [FOLD 1 DONE] best_ep=5, val_F1=0.6112, 耗时 621.4s
+  [Fold 2 | Ep 1/5] loss=1.0394 | val Macro-F1=0.4787 (CR=0.3467, CNR=0.4235)
+  [Fold 2 | Ep 2/5] loss=0.9341 | val Macro-F1=0.5125 (CR=0.2031, CNR=0.5833)
+  [Fold 2 | Ep 3/5] loss=0.7886 | val Macro-F1=0.6091 (CR=0.5317, CNR=0.5926)
+  [Fold 2 | Ep 4/5] loss=0.6962 | val Macro-F1=0.5870 (CR=0.5400, CNR=0.5191)
+  [Fold 2 | Ep 5/5] loss=0.6417 | val Macro-F1=0.5948 (CR=0.5450, CNR=0.5303)
+  [FOLD 2 DONE] best_ep=3, val_F1=0.6091, 耗时 608.6s
+  [Fold 3 | Ep 1/5] loss=1.0155 | val Macro-F1=0.3287 (CR=0.0092, CNR=0.2353)
+  [Fold 3 | Ep 2/5] loss=0.9371 | val Macro-F1=0.5748 (CR=0.4819, CNR=0.5114)
+  [Fold 3 | Ep 3/5] loss=0.7903 | val Macro-F1=0.6198 (CR=0.5950, CNR=0.5500)
+  [Fold 3 | Ep 4/5] loss=0.6798 | val Macro-F1=0.6423 (CR=0.5653, CNR=0.6087)
+  [Fold 3 | Ep 5/5] loss=0.6254 | val Macro-F1=0.6498 (CR=0.5873, CNR=0.6115)
+  [FOLD 3 DONE] best_ep=5, val_F1=0.6498, 耗时 643.6s
+  [Fold 4 | Ep 1/5] loss=1.0334 | val Macro-F1=0.4386 (CR=0.4508, CNR=0.2078)
+  [Fold 4 | Ep 2/5] loss=0.9365 | val Macro-F1=0.6185 (CR=0.5429, CNR=0.5899)
+  [Fold 4 | Ep 3/5] loss=0.7853 | val Macro-F1=0.6187 (CR=0.5537, CNR=0.5521)
+  [Fold 4 | Ep 4/5] loss=0.6835 | val Macro-F1=0.6640 (CR=0.6010, CNR=0.6176)
+  [Fold 4 | Ep 5/5] loss=0.6332 | val Macro-F1=0.6390 (CR=0.6181, CNR=0.5521)
+  [FOLD 4 DONE] best_ep=4, val_F1=0.6640, 耗时 637.8s
+
+[SUMMARY] deberta_large_flat3 已写出 /root/qevasion_4090_pack/gpu_outputs/deberta_large_flat3/summary.json
+  flat3_raw                    | OOF_F1=0.6362 | TEST Acc=0.6883 Macro-F1=0.6123 (CR=0.5098, Amb=0.7753, CNR=0.5517)
+  flat3_oof_bias               | OOF_F1=0.6366 | TEST Acc=0.6883 Macro-F1=0.6123 (CR=0.5098, Amb=0.7753, CNR=0.5517)
+<<< [OK] [6/8] deberta_large_flat3 (microsoft/deberta-v3-large, flat3) | 耗时 3138.2s
+
+>>> [START] [7/8] deberta_large_fine9 (microsoft/deberta-v3-large, fine9)
+    CMD: /opt/conda/bin/python -u /root/qevasion_4090_pack/train_himtl_gpu.py --exp_name deberta_large_fine9 --model_name microsoft/deberta-v3-large --mode fine9 --max_length 640 --batch_size 4 --grad_accum 8 --lr 1.2e-05 --llrd 0.92 --epochs 5 --seed 42 --output_dir /root/qevasion_4090_pack/gpu_outputs --no_grad_ckpt --local_model_root /root/offline_models --local_dataset_dir /root/qevasion_ds
+[OFFLINE MODEL] microsoft/deberta-v3-large -> /root/offline_models/deberta-v3-large
+==========================================================================
+[EXP] deberta_large_fine9 | model=/root/offline_models/deberta-v3-large | mode=fine9 | max_len=640
+      device=cuda (bf16) | lr=1.2e-05 | bs=4x8 | epochs=5
+==========================================================================
+/opt/conda/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:561: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+正在编码 train(3448) / test(308)，use_rich_context=True，max_len=640...
+  [BUCKET] 平均真实长度 377 token，分桶后平均 padded 长度 383 token (省 40.1% 计算)
+  [Fold 0 | Ep 1/5] loss=2.1682 | val Macro-F1=0.3184 (CR=0.0000, CNR=0.2182)
+  [Fold 0 | Ep 2/5] loss=2.0069 | val Macro-F1=0.4447 (CR=0.4818, CNR=0.3193)
+  [Fold 0 | Ep 3/5] loss=1.8547 | val Macro-F1=0.5162 (CR=0.4665, CNR=0.5444)
+  [Fold 0 | Ep 4/5] loss=1.7327 | val Macro-F1=0.5370 (CR=0.5115, CNR=0.5803)
+  [Fold 0 | Ep 5/5] loss=1.6639 | val Macro-F1=0.5439 (CR=0.2857, CNR=0.5783)
+  [FOLD 0 DONE] best_ep=5, val_F1=0.5439, 耗时 617.4s
+  [Fold 1 | Ep 1/5] loss=2.1399 | val Macro-F1=0.3387 (CR=0.3874, CNR=0.0278)
+  [Fold 1 | Ep 2/5] loss=2.0225 | val Macro-F1=0.3940 (CR=0.2239, CNR=0.2264)
+  [Fold 1 | Ep 3/5] loss=1.8606 | val Macro-F1=0.5033 (CR=0.3472, CNR=0.4144)
+  [Fold 1 | Ep 4/5] loss=1.6945 | val Macro-F1=0.5328 (CR=0.5522, CNR=0.4895)
+  [Fold 1 | Ep 5/5] loss=1.6304 | val Macro-F1=0.5352 (CR=0.5383, CNR=0.4961)
+  [FOLD 1 DONE] best_ep=5, val_F1=0.5352, 耗时 624.1s
+  [Fold 2 | Ep 1/5] loss=2.1270 | val Macro-F1=0.3701 (CR=0.0000, CNR=0.3540)
+  [Fold 2 | Ep 2/5] loss=2.0011 | val Macro-F1=0.4883 (CR=0.3824, CNR=0.4404)
+  [Fold 2 | Ep 3/5] loss=1.8157 | val Macro-F1=0.5432 (CR=0.2989, CNR=0.5714)
+  [Fold 2 | Ep 4/5] loss=1.6627 | val Macro-F1=0.5576 (CR=0.3392, CNR=0.5714)
+  [Fold 2 | Ep 5/5] loss=1.5848 | val Macro-F1=0.5599 (CR=0.3436, CNR=0.5821)
+  [FOLD 2 DONE] best_ep=5, val_F1=0.5599, 耗时 611.3s
+  [Fold 3 | Ep 1/5] loss=2.1310 | val Macro-F1=0.3480 (CR=0.1575, CNR=0.1524)
+  [Fold 3 | Ep 2/5] loss=2.0059 | val Macro-F1=0.5292 (CR=0.4792, CNR=0.5075)
+  [Fold 3 | Ep 3/5] loss=1.8263 | val Macro-F1=0.5826 (CR=0.5232, CNR=0.5767)
+  [Fold 3 | Ep 4/5] loss=1.6696 | val Macro-F1=0.5922 (CR=0.3867, CNR=0.6301)
+  [Fold 3 | Ep 5/5] loss=1.5855 | val Macro-F1=0.6023 (CR=0.5351, CNR=0.6077)
+  [FOLD 3 DONE] best_ep=5, val_F1=0.6023, 耗时 625.3s
+  [Fold 4 | Ep 1/5] loss=2.1460 | val Macro-F1=0.3744 (CR=0.4185, CNR=0.1143)
+  [Fold 4 | Ep 2/5] loss=2.0332 | val Macro-F1=0.5051 (CR=0.2987, CNR=0.4727)
+  [Fold 4 | Ep 3/5] loss=1.8722 | val Macro-F1=0.4989 (CR=0.2520, CNR=0.5057)
+  [Fold 4 | Ep 4/5] loss=1.7049 | val Macro-F1=0.5765 (CR=0.5370, CNR=0.5248)
+  [Fold 4 | Ep 5/5] loss=1.6373 | val Macro-F1=0.5659 (CR=0.5520, CNR=0.5028)
+  [FOLD 4 DONE] best_ep=4, val_F1=0.5765, 耗时 620.8s
+
+[SUMMARY] deberta_large_fine9 已写出 /root/qevasion_4090_pack/gpu_outputs/deberta_large_fine9/summary.json
+  fine9_hard_agg               | OOF_F1=0.5529 | TEST Acc=0.4545 Macro-F1=0.4702 (CR=0.4684, Amb=0.4270, CNR=0.5152)
+  fine9_soft_agg_raw           | OOF_F1=0.5535 | TEST Acc=0.7045 Macro-F1=0.5298 (CR=0.1573, Amb=0.8168, CNR=0.6154)
+  fine9_soft_agg_oof_bias      | OOF_F1=0.5917 | TEST Acc=0.6526 Macro-F1=0.6172 (CR=0.5028, Amb=0.7282, CNR=0.6207)
+<<< [OK] [7/8] deberta_large_fine9 (microsoft/deberta-v3-large, fine9) | 耗时 3110.3s
+
+>>> [START] [8/8] deberta_large_himtl_plain (microsoft/deberta-v3-large, himtl_plain)
+    CMD: /opt/conda/bin/python -u /root/qevasion_4090_pack/train_himtl_gpu.py --exp_name deberta_large_himtl_plain --model_name microsoft/deberta-v3-large --mode himtl_plain --max_length 640 --batch_size 4 --grad_accum 8 --lr 1.2e-05 --llrd 0.92 --epochs 5 --seed 42 --output_dir /root/qevasion_4090_pack/gpu_outputs --no_grad_ckpt --local_model_root /root/offline_models --local_dataset_dir /root/qevasion_ds
+[OFFLINE MODEL] microsoft/deberta-v3-large -> /root/offline_models/deberta-v3-large
+==========================================================================
+[EXP] deberta_large_himtl_plain | model=/root/offline_models/deberta-v3-large | mode=himtl_plain | max_len=640
+      device=cuda (bf16) | lr=1.2e-05 | bs=4x8 | epochs=5
+==========================================================================
+/opt/conda/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:561: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+正在编码 train(3448) / test(308)，use_rich_context=False，max_len=640...
+  [BUCKET] 平均真实长度 325 token，分桶后平均 padded 长度 331 token (省 48.2% 计算)
+  [Fold 0 | Ep 1/5] loss=2.1415 | val Macro-F1=0.4885 (CR=0.3003, CNR=0.4211)
+  [Fold 0 | Ep 2/5] loss=1.9660 | val Macro-F1=0.5233 (CR=0.2913, CNR=0.5325)
+  [Fold 0 | Ep 3/5] loss=1.7500 | val Macro-F1=0.5981 (CR=0.5323, CNR=0.5270)
+  [Fold 0 | Ep 4/5] loss=1.5646 | val Macro-F1=0.6119 (CR=0.5845, CNR=0.4930)
+  [Fold 0 | Ep 5/5] loss=1.4816 | val Macro-F1=0.6137 (CR=0.5879, CNR=0.5000)
+  [FOLD 0 DONE] best_ep=5, val_F1=0.6137, 耗时 563.7s
+  [Fold 1 | Ep 1/5] loss=2.1313 | val Macro-F1=0.4215 (CR=0.1373, CNR=0.3833)
+  [Fold 1 | Ep 2/5] loss=1.9228 | val Macro-F1=0.6043 (CR=0.4538, CNR=0.6418)
+  [Fold 1 | Ep 3/5] loss=1.7046 | val Macro-F1=0.6213 (CR=0.5054, CNR=0.6212)
+  [Fold 1 | Ep 4/5] loss=1.5292 | val Macro-F1=0.6565 (CR=0.5579, CNR=0.6575)
+  [Fold 1 | Ep 5/5] loss=1.4474 | val Macro-F1=0.6600 (CR=0.5649, CNR=0.6621)
+  [FOLD 1 DONE] best_ep=5, val_F1=0.6600, 耗时 571.7s
+  [Fold 2 | Ep 1/5] loss=2.0996 | val Macro-F1=0.4930 (CR=0.2374, CNR=0.5041)
+  [Fold 2 | Ep 2/5] loss=1.8373 | val Macro-F1=0.5565 (CR=0.3140, CNR=0.6215)
+  [Fold 2 | Ep 3/5] loss=1.6346 | val Macro-F1=0.5806 (CR=0.4602, CNR=0.5417)
+  [Fold 2 | Ep 4/5] loss=1.4869 | val Macro-F1=0.5909 (CR=0.4891, CNR=0.5354)
+  [Fold 2 | Ep 5/5] loss=1.4056 | val Macro-F1=0.5897 (CR=0.5215, CNR=0.5342)
+  [FOLD 2 DONE] best_ep=4, val_F1=0.5909, 耗时 560.0s
+  [Fold 3 | Ep 1/5] loss=2.0866 | val Macro-F1=0.4188 (CR=0.1557, CNR=0.3735)
+  [Fold 3 | Ep 2/5] loss=1.9297 | val Macro-F1=0.5568 (CR=0.3922, CNR=0.5246)
+  [Fold 3 | Ep 3/5] loss=1.6847 | val Macro-F1=0.6205 (CR=0.4713, CNR=0.6358)
+  [Fold 3 | Ep 4/5] loss=1.4963 | val Macro-F1=0.6441 (CR=0.5541, CNR=0.6335)
+  [Fold 3 | Ep 5/5] loss=1.4226 | val Macro-F1=0.6461 (CR=0.5648, CNR=0.6275)
+  [FOLD 3 DONE] best_ep=5, val_F1=0.6461, 耗时 574.8s
+  [Fold 4 | Ep 1/5] loss=2.1123 | val Macro-F1=0.4449 (CR=0.1423, CNR=0.4476)
+  [Fold 4 | Ep 2/5] loss=1.8729 | val Macro-F1=0.5244 (CR=0.2576, CNR=0.5674)
+  [Fold 4 | Ep 3/5] loss=1.6887 | val Macro-F1=0.5788 (CR=0.4334, CNR=0.5503)
+  [Fold 4 | Ep 4/5] loss=1.5299 | val Macro-F1=0.6588 (CR=0.6209, CNR=0.5839)
+  [Fold 4 | Ep 5/5] loss=1.4563 | val Macro-F1=0.6390 (CR=0.6051, CNR=0.5405)
+  [FOLD 4 DONE] best_ep=4, val_F1=0.6588, 耗时 572.5s
+
+[SUMMARY] deberta_large_himtl_plain 已写出 /root/qevasion_4090_pack/gpu_outputs/deberta_large_himtl_plain/summary.json
+  head3_raw                    | OOF_F1=0.6343 | TEST Acc=0.6721 Macro-F1=0.5831 (CR=0.5250, Amb=0.7600, CNR=0.4643)
+  head3_oof_bias               | OOF_F1=0.6399 | TEST Acc=0.6786 Macro-F1=0.5969 (CR=0.5256, Amb=0.7650, CNR=0.5000)
+  himtl_tree_fused_raw         | OOF_F1=0.6355 | TEST Acc=0.6818 Macro-F1=0.5862 (CR=0.5229, Amb=0.7715, CNR=0.4643)
+  himtl_tree_fused_oof_bias    | OOF_F1=0.6405 | TEST Acc=0.6818 Macro-F1=0.6024 (CR=0.5229, Amb=0.7681, CNR=0.5161)
+<<< [OK] [8/8] deberta_large_himtl_plain (microsoft/deberta-v3-large, himtl_plain) | 耗时 2853.7s
+
+>>> [START] 最终异构多模型 OOF 集成与三大指标汇总
+    CMD: /opt/conda/bin/python -u /root/qevasion_4090_pack/train_ensemble_and_eval.py --output_dir /root/qevasion_4090_pack/gpu_outputs --local_dataset_dir /root/qevasion_ds
+正在生成 5 折全文 TF-IDF + 结构特征互补分支...
+
+==================================================================================
+4090 全部实验总榜（重点指标：Macro-F1 | Clear Reply F1 | Clear Non-Reply F1）
+==================================================================================
+                         exp                   variant  oof_macro_f1  test_macro_f1  CR_F1  CNR_F1  Amb_F1  test_acc
+         deberta_large_himtl            head3_oof_bias        0.6344         0.6298 0.5229  0.5862  0.7802    0.6981
+      ENSEMBLE_WeightedBlend                  oof_bias        0.6645         0.6295 0.5369  0.5614  0.7902    0.7078
+         deberta_large_himtl                 head3_raw        0.6310         0.6282 0.5375  0.5763  0.7708    0.6916
+      ENSEMBLE_WeightedBlend                       raw        0.6638         0.6256 0.5270  0.5614  0.7883    0.7045
+         roberta_large_himtl himtl_tree_fused_oof_bias        0.6013         0.6230 0.4812  0.5833  0.8046    0.7175
+ENSEMBLE_HierarchyStackingLR                  oof_bias        0.6584         0.6181 0.5185  0.5806  0.7551    0.6753
+         deberta_large_fine9   fine9_soft_agg_oof_bias        0.5917         0.6172 0.5028  0.6207  0.7282    0.6526
+         deberta_large_flat3            flat3_oof_bias        0.6366         0.6123 0.5098  0.5517  0.7753    0.6883
+         deberta_large_flat3                 flat3_raw        0.6362         0.6123 0.5098  0.5517  0.7753    0.6883
+   deberta_large_himtl_focal himtl_tree_fused_oof_bias        0.6342         0.6087 0.4875  0.5938  0.7449    0.6623
+        ENSEMBLE_GeoLogBlend                  oof_bias        0.6678         0.6086 0.5325  0.5098  0.7835    0.6981
+         deberta_large_himtl      himtl_tree_fused_raw        0.6374         0.6078 0.4571  0.5862  0.7799    0.6883
+   deberta_large_himtl_focal      himtl_tree_fused_raw        0.6327         0.6067 0.4906  0.5846  0.7449    0.6623
+         deberta_large_himtl himtl_tree_fused_oof_bias        0.6403         0.6035 0.4571  0.5763  0.7770    0.6851
+   deberta_large_himtl_plain himtl_tree_fused_oof_bias        0.6405         0.6024 0.5229  0.5161  0.7681    0.6818
+   deberta_large_himtl_focal            head3_oof_bias        0.6350         0.6004 0.4815  0.5846  0.7352    0.6526
+         electra_large_himtl himtl_tree_fused_oof_bias        0.6371         0.5995 0.5465  0.4878  0.7643    0.6851
+   deberta_large_himtl_focal                 head3_raw        0.6309         0.5984 0.4785  0.5846  0.7320    0.6494
+   deberta_large_himtl_plain            head3_oof_bias        0.6399         0.5969 0.5256  0.5000  0.7650    0.6786
+         roberta_large_himtl                 head3_raw        0.5909         0.5969 0.4714  0.5397  0.7797    0.6851
+         roberta_large_himtl      himtl_tree_fused_raw        0.5984         0.5922 0.4651  0.5161  0.7953    0.6981
+         electra_large_himtl      himtl_tree_fused_raw        0.6341         0.5905 0.5465  0.4815  0.7436    0.6656
+   deberta_large_himtl_plain      himtl_tree_fused_raw        0.6355         0.5862 0.5229  0.4643  0.7715    0.6818
+         electra_large_himtl            head3_oof_bias        0.6382         0.5841 0.5311  0.4906  0.7306    0.6526
+   deberta_large_himtl_plain                 head3_raw        0.6343         0.5831 0.5250  0.4643  0.7600    0.6721
+         electra_large_himtl                 head3_raw        0.6266         0.5830 0.5445  0.5000  0.7046    0.6364
+          deberta_base_himtl himtl_tree_fused_oof_bias        0.6026         0.5797 0.4462  0.5079  0.7849    0.6851
+          deberta_base_himtl                 head3_raw        0.5987         0.5785 0.4658  0.5079  0.7617    0.6656
+          deberta_base_himtl            head3_oof_bias        0.6036         0.5784 0.4698  0.5079  0.7574    0.6623
+         roberta_large_himtl            head3_oof_bias        0.6016         0.5783 0.4426  0.4912  0.8009    0.7013
+          deberta_base_himtl      himtl_tree_fused_raw        0.6013         0.5693 0.4094  0.5161  0.7822    0.6786
+         deberta_large_fine9        fine9_soft_agg_raw        0.5535         0.5298 0.1573  0.6154  0.8168    0.7045
+   linear_tfidf_struct_5fold                  oof_bias        0.5249         0.4823 0.4663  0.2162  0.7644    0.6526
+         deberta_large_fine9            fine9_hard_agg        0.5529         0.4702 0.4684  0.5152  0.4270    0.4545
+
+==================================================================================
+按严格 OOF 选出的最终模型：ENSEMBLE_GeoLogBlend_bias (OOF Macro-F1 = 0.6678)
+>>> 三大核心指标 | Macro-F1 = 0.6086 | Clear Reply F1 = 0.5325 | Clear Non-Reply F1 = 0.5098
+    (辅助指标 Accuracy = 0.6981, Ambivalent F1 = 0.7835)
+线性概率集成权重： {'deberta_base_himtl_fused': 0.0, 'deberta_large_fine9_tree3': 0.0, 'deberta_large_flat3_flat3': 0.2344, 'deberta_large_himtl_fused': 0.1209, 'deberta_large_himtl_focal_fused': 0.2444, 'deberta_large_himtl_plain_fused': 0.1967, 'electra_large_himtl_fused': 0.1824, 'roberta_large_himtl_fused': 0.0, 'linear_tfidf_struct': 0.0211}
+几何平均集成权重： {'deberta_base_himtl_fused': 0.0, 'deberta_large_fine9_tree3': 0.0, 'deberta_large_flat3_flat3': 0.1322, 'deberta_large_himtl_fused': 0.0494, 'deberta_large_himtl_focal_fused': 0.1204, 'deberta_large_himtl_plain_fused': 0.2503, 'electra_large_himtl_fused': 0.1969, 'roberta_large_himtl_fused': 0.0, 'linear_tfidf_struct': 0.2509}
+==================================================================================
+<<< [OK] 最终异构多模型 OOF 集成与三大指标汇总 | 耗时 46.1s
+
+>>> [START] QNLI 4090 跨场景迁移微调
+    CMD: /opt/conda/bin/python -u /root/qevasion_4090_pack/train_qnli_gpu.py --output_dir /root/qevasion_4090_pack/gpu_outputs --local_model_root /root/offline_models --local_qnli_dir /root/qnli_ds
+[OFFLINE MODEL] microsoft/deberta-v3-base -> /root/offline_models/deberta-v3-base
+=== QNLI 4090 跨场景迁移微调 | model=/root/offline_models/deberta-v3-base | amp=bf16 ===
+/opt/conda/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:561: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+Some weights of DebertaV2ForSequenceClassification were not initialized from the model checkpoint at /root/offline_models/deberta-v3-base and are newly initialized: ['classifier.bias', 'classifier.weight', 'pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+  [QNLI Ep 1 | 400/1637] loss=0.3974
+  [QNLI Ep 1 | 800/1637] loss=0.3262
+  [QNLI Ep 1 | 1200/1637] loss=0.2927
+  [QNLI Ep 1 | 1600/1637] loss=0.2733
+  [QNLI Ep 1 VAL] Acc=0.9405 | Macro-F1=0.9405
+  [QNLI Ep 2 | 400/1637] loss=0.1528
+  [QNLI Ep 2 | 800/1637] loss=0.1502
+  [QNLI Ep 2 | 1200/1637] loss=0.1466
+  [QNLI Ep 2 | 1600/1637] loss=0.1445
+  [QNLI Ep 2 VAL] Acc=0.9416 | Macro-F1=0.9416
+[QNLI DONE] Acc=0.9416 | Macro-F1=0.9416 | 用时 411.9s
+<<< [OK] QNLI 4090 跨场景迁移微调 | 耗时 415.7s
+[PACK] 已打包结果文件 -> /root/qevasion_4090_pack/gpu_outputs_pack.zip (3.67 MB)
+
+##################################################################################
+最终成绩单（三大核心考核指标）
+##################################################################################
+入选模型 (严格按 OOF 选出) : ENSEMBLE_GeoLogBlend_bias (OOF Macro-F1 = 0.6678)
+  1. Macro-F1           : 0.6086   (此前 CPU 基线 0.5367)
+  2. Clear Reply F1     : 0.5325   (此前 CPU 基线 0.4615)
+  3. Clear Non-Reply F1 : 0.5098   (此前 CPU 基线 0.3704)
+  [辅助] Ambivalent F1  : 0.7835 | Test Accuracy = 0.6981
+QNLI 4090 跨场景迁移     : Acc = 0.9416 | Macro-F1 = 0.9416 (此前 CPU 0.7517)
+##################################################################################
+
+全部流程结束！总耗时 312.1 分钟。请下载 gpu_outputs_pack.zip 带回本地。

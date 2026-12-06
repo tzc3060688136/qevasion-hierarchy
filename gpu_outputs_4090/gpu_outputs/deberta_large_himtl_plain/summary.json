@@ -1,0 +1,128 @@
+{
+  "exp_name": "deberta_large_himtl_plain",
+  "model_name": "microsoft/deberta-v3-large",
+  "mode": "himtl_plain",
+  "max_length": 640,
+  "use_rich_context": false,
+  "amp": "bf16",
+  "folds": [
+    {
+      "fold": 0,
+      "best_epoch": 5,
+      "best_val_f1": 0.6137,
+      "sec": 563.7
+    },
+    {
+      "fold": 1,
+      "best_epoch": 5,
+      "best_val_f1": 0.66,
+      "sec": 571.7
+    },
+    {
+      "fold": 2,
+      "best_epoch": 4,
+      "best_val_f1": 0.5909,
+      "sec": 560.0
+    },
+    {
+      "fold": 3,
+      "best_epoch": 5,
+      "best_val_f1": 0.6461,
+      "sec": 574.8
+    },
+    {
+      "fold": 4,
+      "best_epoch": 4,
+      "best_val_f1": 0.6588,
+      "sec": 572.5
+    }
+  ],
+  "results": {
+    "head3_raw": {
+      "oof_macro_f1": 0.6343306525734511,
+      "test": {
+        "accuracy": 0.672077922077922,
+        "macro_precision": 0.5653210223656959,
+        "macro_recall": 0.6115756795315012,
+        "macro_f1": 0.5830952380952382,
+        "Clear Reply_P": 0.5185185185185185,
+        "Clear Reply_R": 0.5316455696202531,
+        "Clear Reply_F1": 0.525,
+        "Ambivalent_P": 0.7835051546391752,
+        "Ambivalent_R": 0.7378640776699029,
+        "Ambivalent_F1": 0.76,
+        "Clear Non-Reply_P": 0.3939393939393939,
+        "Clear Non-Reply_R": 0.5652173913043478,
+        "Clear Non-Reply_F1": 0.4642857142857143
+      }
+    },
+    "head3_oof_bias": {
+      "oof_macro_f1": 0.639859978236705,
+      "bias": [
+        -0.0699999999999989,
+        0.0,
+        0.15000000000000122
+      ],
+      "test": {
+        "accuracy": 0.6785714285714286,
+        "macro_precision": 0.575510910562457,
+        "macro_recall": 0.6379599004725239,
+        "macro_f1": 0.5968803418803419,
+        "Clear Reply_P": 0.5324675324675324,
+        "Clear Reply_R": 0.5189873417721519,
+        "Clear Reply_F1": 0.5256410256410257,
+        "Ambivalent_P": 0.788659793814433,
+        "Ambivalent_R": 0.7427184466019418,
+        "Ambivalent_F1": 0.765,
+        "Clear Non-Reply_P": 0.40540540540540543,
+        "Clear Non-Reply_R": 0.6521739130434783,
+        "Clear Non-Reply_F1": 0.5
+      }
+    },
+    "himtl_tree_fused_raw": {
+      "alpha": 0.75,
+      "oof_macro_f1": 0.6355198372915051,
+      "test": {
+        "accuracy": 0.6818181818181818,
+        "macro_precision": 0.5718581539477062,
+        "macro_recall": 0.6112274758528318,
+        "macro_f1": 0.5862201009259834,
+        "Clear Reply_P": 0.5405405405405406,
+        "Clear Reply_R": 0.5063291139240507,
+        "Clear Reply_F1": 0.5228758169934641,
+        "Ambivalent_P": 0.7810945273631841,
+        "Ambivalent_R": 0.7621359223300971,
+        "Ambivalent_F1": 0.7714987714987716,
+        "Clear Non-Reply_P": 0.3939393939393939,
+        "Clear Non-Reply_R": 0.5652173913043478,
+        "Clear Non-Reply_F1": 0.4642857142857143
+      }
+    },
+    "himtl_tree_fused_oof_bias": {
+      "alpha": 0.75,
+      "oof_macro_f1": 0.6405364832712482,
+      "bias": [
+        1.1171619185290638e-15,
+        0.0,
+        0.34000000000000147
+      ],
+      "test": {
+        "accuracy": 0.6818181818181818,
+        "macro_precision": 0.5801801801801801,
+        "macro_recall": 0.6498513677903582,
+        "macro_f1": 0.6023615499167606,
+        "Clear Reply_P": 0.5405405405405406,
+        "Clear Reply_R": 0.5063291139240507,
+        "Clear Reply_F1": 0.5228758169934641,
+        "Ambivalent_P": 0.7897435897435897,
+        "Ambivalent_R": 0.7475728155339806,
+        "Ambivalent_F1": 0.7680798004987531,
+        "Clear Non-Reply_P": 0.41025641025641024,
+        "Clear Non-Reply_R": 0.6956521739130435,
+        "Clear Non-Reply_F1": 0.5161290322580645
+      }
+    }
+  },
+  "fine9_oof_macro_f1": 0.3077577984481039,
+  "fine9_test_majority_macro_f1": 0.2696812606522597
+}

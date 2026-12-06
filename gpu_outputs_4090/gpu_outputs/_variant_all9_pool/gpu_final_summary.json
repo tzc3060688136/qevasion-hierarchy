@@ -1,0 +1,78 @@
+{
+  "selected_by_oof": "ENSEMBLE_GeoLogBlend_bias",
+  "selected_oof_macro_f1": 0.6678,
+  "ensemble_weights_prob": {
+    "deberta_base_himtl_fused": 0.0,
+    "deberta_large_fine9_tree3": 0.0,
+    "deberta_large_flat3_flat3": 0.2344,
+    "deberta_large_himtl_fused": 0.1209,
+    "deberta_large_himtl_focal_fused": 0.2444,
+    "deberta_large_himtl_plain_fused": 0.1967,
+    "electra_large_himtl_fused": 0.1824,
+    "roberta_large_himtl_fused": 0.0,
+    "linear_tfidf_struct": 0.0211
+  },
+  "ensemble_weights_geo": {
+    "deberta_base_himtl_fused": 0.0,
+    "deberta_large_fine9_tree3": 0.0,
+    "deberta_large_flat3_flat3": 0.1322,
+    "deberta_large_himtl_fused": 0.0494,
+    "deberta_large_himtl_focal_fused": 0.1204,
+    "deberta_large_himtl_plain_fused": 0.2503,
+    "electra_large_himtl_fused": 0.1969,
+    "roberta_large_himtl_fused": 0.0,
+    "linear_tfidf_struct": 0.2509
+  },
+  "ensemble_bias_prob": [
+    0.01,
+    0.0,
+    0.0
+  ],
+  "ensemble_bias_geo": [
+    0.07,
+    0.0,
+    -0.09
+  ],
+  "core_3_metrics": {
+    "Macro-F1": 0.6086,
+    "Clear Reply F1": 0.5325,
+    "Clear Non-Reply F1": 0.5098
+  },
+  "best_test_metrics": {
+    "accuracy": 0.698051948051948,
+    "macro_precision": 0.5987727448703059,
+    "macro_recall": 0.6219193770449173,
+    "macro_f1": 0.6085754806235699,
+    "Clear Reply_P": 0.5466666666666666,
+    "Clear Reply_R": 0.5189873417721519,
+    "Clear Reply_F1": 0.5324675324675324,
+    "Ambivalent_P": 0.7853658536585366,
+    "Ambivalent_R": 0.7815533980582524,
+    "Ambivalent_F1": 0.7834549878345499,
+    "Clear Non-Reply_P": 0.4642857142857143,
+    "Clear Non-Reply_R": 0.5652173913043478,
+    "Clear Non-Reply_F1": 0.5098039215686274
+  },
+  "confusion_matrix": [
+    [
+      41,
+      34,
+      4
+    ],
+    [
+      34,
+      161,
+      11
+    ],
+    [
+      0,
+      10,
+      13
+    ]
+  ],
+  "labels_order": [
+    "Clear Reply",
+    "Ambivalent",
+    "Clear Non-Reply"
+  ]
+}

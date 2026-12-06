@@ -1,0 +1,10 @@
+{
+  "accuracy": 0.9416071755445726,
+  "macro_precision": 0.9416148198384149,
+  "macro_recall": 0.9416656099510174,
+  "macro_f1": 0.941605852868142,
+  "model": "microsoft/deberta-v3-base",
+  "epochs": 2,
+  "amp": "bf16",
+  "elapsed_sec": 411.9
+}
