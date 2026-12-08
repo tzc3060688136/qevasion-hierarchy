@@ -1,7 +1,7 @@
-"""RTX 4090 无人值守总控调度器：一键冲分 + 断点续跑 + 单模容错 + 自动打包结果。
+"""RTX 4090 无人值守总控调度器：端到端微调 + 断点续跑 + 单模容错 + 自动打包结果。
 
 默认 --mode max（RTX 4090 实测约 5.3 小时；核心 5 个跑完约 2.6 小时即自动集成打包一次）：
-  [第一梯队：核心冲分异构大集成，优先执行，确保中途即便超时也能直接出高分]
+  [第一梯队：核心异构编码器集成，优先执行]
     1. deberta_large_himtl        : DeBERTa-v3-large HiMTL 旗舰（640 首尾截断 + 完整原问上下文 + 树一致性 KL）
     2. deberta_large_himtl_focal  : DeBERTa-v3-large Focal-HiMTL（gamma=1.5 难样本聚焦，重点拉升 CR/CNR F1 + 双种子）
     3. roberta_large_himtl        : RoBERTa-large HiMTL（异构大骨干 2，512 截断）
@@ -159,7 +159,7 @@ def get_experiment_queue(mode: str) -> List[Dict]:
 
 def print_env_banner():
     print("=" * 82)
-    print("QEvasion RTX 4090 极限冲分 & HiMTL 分层实验无人值守总控")
+    print("QEvasion RTX 4090 HiMTL 多架构微调与分层实验无人值守总控")
     print("=" * 82)
     print(f"Python      : {sys.version.split()[0]} ({sys.executable})")
     print(f"WorkDir     : {SCRIPT_DIR}")
@@ -241,7 +241,7 @@ def print_final_scorecard(out_dir: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["max", "fast"], default="max", help="max=全量冲最高分+全部消融；fast=精简快速冲分")
+    ap.add_argument("--mode", choices=["max", "fast"], default="max", help="max=全量多架构+全部消融；fast=精简快速模式")
     ap.add_argument("--output_dir", default="gpu_outputs")
     ap.add_argument("--local_model_root", default=None, help="离线预训练权重根目录（有网时无需填）")
     ap.add_argument("--local_dataset_dir", default=None, help="离线 QEvasion 数据集目录（load_from_disk）")

@@ -17,6 +17,7 @@ Thumbs.db
 .DS_Store
 
 # 内部操作笔记、冗余副本与含旧版控制台打印的临时输出
+gpu_4090/README_4090操作手册.md
 gpu_4090_tierB/README_TierB操作手册.md
 gpu_4090_tierB/gpu_outputs/
 gpu_outputs_tierB/

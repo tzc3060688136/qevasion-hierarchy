@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 echo "========================================================================"
-echo "  QEvasion RTX 4090 极限冲分脚本启动 ($(date '+%Y-%m-%d %H:%M:%S'))"
+echo "  QEvasion RTX 4090 多架构微调脚本启动 ($(date '+%Y-%m-%d %H:%M:%S'))"
 echo "========================================================================"
 
 if command -v nvidia-smi >/dev/null 2>&1; then
