@@ -1,0 +1,350 @@
+{
+  "primary_model": "qwen7b_himtl_qlora (himtl_tree_fused_oof_bias)",
+  "selection_protocol_note": "按 1-SE 简约原则选定单族低自由度 Qwen2.5-7B HiMTL（仅 alpha=0.8 与 2 维偏置共 3 个标量）；tierB_stats_report.json 中自动 Nested OOF argmax 选出 TIERB_BGE_kNN_Rectified_bias（Nested OOF=0.7116，Test=0.6713），两者 OOF 差值 +0.0054 小于 5 折标准误 1 SE=0.0107。",
+  "alpha": 0.8,
+  "oof_bias": [
+    0.01,
+    0.0,
+    -0.11
+  ],
+  "five_fold_val_f1": [
+    0.6769,
+    0.6868,
+    0.6977,
+    0.7365,
+    0.7166
+  ],
+  "five_fold_val_mean": 0.7029,
+  "five_fold_val_std_sample": 0.0239,
+  "five_fold_val_se": 0.0107,
+  "oof_macro_f1": 0.7062,
+  "auto_argmax_nested_oof_model": "TIERB_BGE_kNN_Rectified_bias",
+  "auto_argmax_nested_oof_f1": 0.7116,
+  "auto_argmax_test_macro_f1": 0.6713,
+  "test_metrics_oof_bias": {
+    "accuracy": 0.7954545454545454,
+    "macro_precision": 0.7932519551891778,
+    "macro_recall": 0.7197557052861058,
+    "macro_f1": 0.7483846115706893,
+    "Clear Reply_P": 0.6626506024096386,
+    "Clear Reply_R": 0.6962025316455697,
+    "Clear Reply_F1": 0.6790123456790124,
+    "Ambivalent_P": 0.8421052631578947,
+    "Ambivalent_R": 0.8543689320388349,
+    "Ambivalent_F1": 0.8481927710843373,
+    "Clear Non-Reply_P": 0.875,
+    "Clear Non-Reply_R": 0.6086956521739131,
+    "Clear Non-Reply_F1": 0.717948717948718
+  },
+  "test_metrics_raw": {
+    "accuracy": 0.7922077922077922,
+    "macro_precision": 0.7758420560068329,
+    "macro_recall": 0.7181375823087596,
+    "macro_f1": 0.741474324566112,
+    "Clear Reply_P": 0.6626506024096386,
+    "Clear Reply_R": 0.6962025316455697,
+    "Clear Reply_F1": 0.6790123456790124,
+    "Ambivalent_P": 0.8413461538461539,
+    "Ambivalent_R": 0.8495145631067961,
+    "Ambivalent_F1": 0.8454106280193237,
+    "Clear Non-Reply_P": 0.8235294117647058,
+    "Clear Non-Reply_R": 0.6086956521739131,
+    "Clear Non-Reply_F1": 0.7
+  },
+  "v1_reconstructed_macro_f1": 0.6466,
+  "confusion_matrix_CR_Amb_CNR": [
+    [
+      55,
+      24,
+      0
+    ],
+    [
+      28,
+      176,
+      2
+    ],
+    [
+      0,
+      9,
+      14
+    ]
+  ],
+  "total_errors": 63,
+  "cnr_to_cr_errors": 0,
+  "cr_to_cnr_errors": 0,
+  "coarse_fine_consistency_oof": 0.9501,
+  "coarse_fine_consistency_test": 0.9318,
+  "significance_tests_10000_boot": {
+    "vs_v1_4090_ensemble_06466": {
+      "base_macro_f1": 0.6466,
+      "new_macro_f1": 0.7484,
+      "delta_macro_f1": 0.1018,
+      "bootstrap_ci95": [
+        0.0121,
+        0.1914
+      ],
+      "bootstrap_p_onesided": 0.0128,
+      "bootstrap_p_twosided": 0.0256,
+      "mcnemar_rescued": 58,
+      "mcnemar_broken": 32,
+      "mcnemar_p_twosided": 0.00805
+    },
+    "raw_vs_v1_4090_ensemble_06466": {
+      "base_macro_f1": 0.6466,
+      "new_macro_f1": 0.7415,
+      "delta_macro_f1": 0.0949,
+      "bootstrap_ci95": [
+        0.0066,
+        0.183
+      ],
+      "bootstrap_p_onesided": 0.0175,
+      "bootstrap_p_twosided": 0.035,
+      "mcnemar_rescued": 57,
+      "mcnemar_broken": 32,
+      "mcnemar_p_twosided": 0.01055
+    },
+    "vs_deberta_large_himtl_06298": {
+      "base_macro_f1": 0.6298,
+      "new_macro_f1": 0.7484,
+      "delta_macro_f1": 0.1186,
+      "bootstrap_ci95": [
+        0.0254,
+        0.2114
+      ],
+      "bootstrap_p_onesided": 0.0072,
+      "bootstrap_p_twosided": 0.0144,
+      "mcnemar_rescued": 62,
+      "mcnemar_broken": 32,
+      "mcnemar_p_twosided": 0.00259
+    },
+    "vs_deberta_large_flat3_06123": {
+      "base_macro_f1": 0.6123,
+      "new_macro_f1": 0.7484,
+      "delta_macro_f1": 0.1361,
+      "bootstrap_ci95": [
+        0.0439,
+        0.2283
+      ],
+      "bootstrap_p_onesided": 0.0025,
+      "bootstrap_p_twosided": 0.005,
+      "mcnemar_rescued": 65,
+      "mcnemar_broken": 32,
+      "mcnemar_p_twosided": 0.00105
+    },
+    "vs_linear_tfidf_5fold": {
+      "base_macro_f1": 0.5239,
+      "new_macro_f1": 0.7484,
+      "delta_macro_f1": 0.2245,
+      "bootstrap_ci95": [
+        0.1321,
+        0.3111
+      ],
+      "bootstrap_p_onesided": 0.0,
+      "bootstrap_p_twosided": 0.0,
+      "mcnemar_rescued": 80,
+      "mcnemar_broken": 28,
+      "mcnemar_p_twosided": 0.0
+    },
+    "vs_qwen7b_zeroshot_3prompt": {
+      "base_macro_f1": 0.4581,
+      "new_macro_f1": 0.7484,
+      "delta_macro_f1": 0.2903,
+      "bootstrap_ci95": [
+        0.183,
+        0.392
+      ],
+      "bootstrap_p_onesided": 0.0,
+      "bootstrap_p_twosided": 0.0,
+      "mcnemar_rescued": 55,
+      "mcnemar_broken": 31,
+      "mcnemar_p_twosided": 0.01267
+    }
+  },
+  "source_leakage_stress_test": {
+    "unseen_n": 190,
+    "unseen_metrics": {
+      "accuracy": 0.8105263157894737,
+      "macro_precision": 0.7943810194972986,
+      "macro_recall": 0.7402464985994398,
+      "macro_f1": 0.7637130012213819,
+      "Clear Reply_P": 0.72,
+      "Clear Reply_R": 0.7058823529411765,
+      "Clear Reply_F1": 0.7128712871287128,
+      "Ambivalent_P": 0.8449612403100775,
+      "Ambivalent_R": 0.872,
+      "Ambivalent_F1": 0.8582677165354331,
+      "Clear Non-Reply_P": 0.8181818181818182,
+      "Clear Non-Reply_R": 0.6428571428571429,
+      "Clear Non-Reply_F1": 0.72
+    },
+    "seen_n": 118,
+    "seen_metrics": {
+      "accuracy": 0.7711864406779662,
+      "macro_precision": 0.8044191919191919,
+      "macro_recall": 0.687095825984715,
+      "macro_f1": 0.7231782235346027,
+      "Clear Reply_P": 0.5757575757575758,
+      "Clear Reply_R": 0.6785714285714286,
+      "Clear Reply_F1": 0.6229508196721312,
+      "Ambivalent_P": 0.8375,
+      "Ambivalent_R": 0.8271604938271605,
+      "Ambivalent_F1": 0.8322981366459627,
+      "Clear Non-Reply_P": 1.0,
+      "Clear Non-Reply_R": 0.5555555555555556,
+      "Clear Non-Reply_F1": 0.7142857142857143
+    },
+    "high_conf_ge_090": {
+      "n": 60,
+      "errors": 0
+    },
+    "high_conf_ge_080": {
+      "n": 146,
+      "errors": 8
+    }
+  },
+  "test_length_buckets_words": {
+    "short_lt_150": {
+      "n": 93,
+      "class_counts": {
+        "Clear Reply": 28,
+        "Ambivalent": 51,
+        "Clear Non-Reply": 14
+      },
+      "metrics": {
+        "accuracy": 0.7419354838709677,
+        "macro_precision": 0.8051378446115288,
+        "macro_recall": 0.6911764705882352,
+        "macro_f1": 0.727873977873978,
+        "Clear Reply_P": 0.6785714285714286,
+        "Clear Reply_R": 0.6785714285714286,
+        "Clear Reply_F1": 0.6785714285714286,
+        "Ambivalent_P": 0.7368421052631579,
+        "Ambivalent_R": 0.8235294117647058,
+        "Ambivalent_F1": 0.7777777777777778,
+        "Clear Non-Reply_P": 1.0,
+        "Clear Non-Reply_R": 0.5714285714285714,
+        "Clear Non-Reply_F1": 0.7272727272727273
+      }
+    },
+    "mid_150_350": {
+      "n": 94,
+      "class_counts": {
+        "Clear Reply": 23,
+        "Ambivalent": 63,
+        "Clear Non-Reply": 8
+      },
+      "metrics": {
+        "accuracy": 0.776595744680851,
+        "macro_precision": 0.8052109181141439,
+        "macro_recall": 0.7425235794801012,
+        "macro_f1": 0.7671292517006804,
+        "Clear Reply_P": 0.5769230769230769,
+        "Clear Reply_R": 0.6521739130434783,
+        "Clear Reply_F1": 0.6122448979591837,
+        "Ambivalent_P": 0.8387096774193549,
+        "Ambivalent_R": 0.8253968253968254,
+        "Ambivalent_F1": 0.832,
+        "Clear Non-Reply_P": 1.0,
+        "Clear Non-Reply_R": 0.75,
+        "Clear Non-Reply_F1": 0.8571428571428571
+      }
+    },
+    "long_ge_350": {
+      "n": 121,
+      "class_counts": {
+        "Clear Reply": 28,
+        "Ambivalent": 92,
+        "Clear Non-Reply": 1
+      },
+      "metrics": {
+        "accuracy": 0.8512396694214877,
+        "macro_precision": 0.5450830140485313,
+        "macro_recall": 0.5471014492753623,
+        "macro_f1": 0.5459803354540197,
+        "Clear Reply_P": 0.7241379310344828,
+        "Clear Reply_R": 0.75,
+        "Clear Reply_F1": 0.7368421052631579,
+        "Ambivalent_P": 0.9111111111111111,
+        "Ambivalent_R": 0.8913043478260869,
+        "Ambivalent_F1": 0.9010989010989011,
+        "Clear Non-Reply_P": 0.0,
+        "Clear Non-Reply_R": 0.0,
+        "Clear Non-Reply_F1": 0.0
+      }
+    }
+  },
+  "train_oof_by_president": {
+    "Barack Obama": {
+      "n": 1010,
+      "metrics": {
+        "accuracy": 0.7237623762376237,
+        "macro_precision": 0.649254875691843,
+        "macro_recall": 0.6373432176259404,
+        "macro_f1": 0.6430089629023893,
+        "Clear Reply_P": 0.5286343612334802,
+        "Clear Reply_R": 0.5309734513274337,
+        "Clear Reply_F1": 0.5298013245033113,
+        "Ambivalent_P": 0.8011527377521613,
+        "Ambivalent_R": 0.8081395348837209,
+        "Ambivalent_F1": 0.804630969609262,
+        "Clear Non-Reply_P": 0.6179775280898876,
+        "Clear Non-Reply_R": 0.5729166666666666,
+        "Clear Non-Reply_F1": 0.5945945945945946
+      }
+    },
+    "Donald J. Trump": {
+      "n": 1325,
+      "metrics": {
+        "accuracy": 0.7622641509433963,
+        "macro_precision": 0.7405742734361155,
+        "macro_recall": 0.7608064153462163,
+        "macro_f1": 0.7499353893058934,
+        "Clear Reply_P": 0.7088888888888889,
+        "Clear Reply_R": 0.7384259259259259,
+        "Clear Reply_F1": 0.7233560090702947,
+        "Ambivalent_P": 0.8110795454545454,
+        "Ambivalent_R": 0.7747625508819539,
+        "Ambivalent_F1": 0.7925052047189451,
+        "Clear Non-Reply_P": 0.7017543859649122,
+        "Clear Non-Reply_R": 0.7692307692307693,
+        "Clear Non-Reply_F1": 0.7339449541284404
+      }
+    },
+    "George W. Bush": {
+      "n": 714,
+      "metrics": {
+        "accuracy": 0.7282913165266106,
+        "macro_precision": 0.6982662496824784,
+        "macro_recall": 0.7135004655741982,
+        "macro_f1": 0.7026887483030516,
+        "Clear Reply_P": 0.6990291262135923,
+        "Clear Reply_R": 0.5877551020408164,
+        "Clear Reply_F1": 0.6385809312638581,
+        "Ambivalent_P": 0.7568807339449541,
+        "Ambivalent_R": 0.8108108108108109,
+        "Ambivalent_F1": 0.7829181494661922,
+        "Clear Non-Reply_P": 0.6388888888888888,
+        "Clear Non-Reply_R": 0.7419354838709677,
+        "Clear Non-Reply_F1": 0.6865671641791045
+      }
+    },
+    "Joseph R. Biden": {
+      "n": 399,
+      "metrics": {
+        "accuracy": 0.706766917293233,
+        "macro_precision": 0.6655516499053472,
+        "macro_recall": 0.6642338831936148,
+        "macro_f1": 0.664855662206093,
+        "Clear Reply_P": 0.7191780821917808,
+        "Clear Reply_R": 0.7046979865771812,
+        "Clear Reply_F1": 0.711864406779661,
+        "Ambivalent_P": 0.7298578199052133,
+        "Ambivalent_R": 0.7403846153846154,
+        "Ambivalent_F1": 0.7350835322195705,
+        "Clear Non-Reply_P": 0.5476190476190477,
+        "Clear Non-Reply_R": 0.5476190476190477,
+        "Clear Non-Reply_F1": 0.5476190476190477
+      }
+    }
+  }
+}

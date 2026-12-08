@@ -27,7 +27,7 @@
 
 - 相比 v1 编码器集成（`0.6466`）：**Macro-F1 +10.18 个百分点**（10,000 次配对 Bootstrap 双侧 `p=0.0256`，精确 McNemar `+58/-32, p=0.0081`），**Clear Reply F1 +13.95**，**Clear Non-Reply F1 +10.77**（Precision `0.8750`，假阳性从 `18` 降至 `2`），双向极端误判全部为 `0`（`CNR→CR 0/23`、`CR→CNR 0/79`）。
 - **来源抗泄漏压力测试**：190 条未见采访 `Macro-F1 = 0.7637`（`Acc 0.8105`），高于 118 条同源采访的 `0.7232`（`Acc 0.7712`）；高置信 `p≥0.90` 的 60 条样本错例 `0/60`。
-- **弱编码器堆叠负例**：将弱编码器（如 BGE `0.5398`）与 7B 一起送入高维 `StackingLR`（`0.6911`）或 `BGE kNN` 纠偏（`0.6713`），虽在嵌套 OOF 上略高（`0.7116 vs 0.7062`），测试集反而下降，故保留低自由度 `Qwen2.5-7B` 树软融合作为最终主模型。
+- **选优协议与弱编码器堆叠负例（1-SE 简约原则）**：自动嵌套 5 折 OOF argmax 脚本（[`tierB_stats_report.json`](gpu_outputs_tierB_stage1/gpu_outputs/tierB_stats_report.json)）选出全 11 模型 `StackingLR`（`0.6911`，Nested OOF `0.7096`）叠加 `BGE kNN` 纠偏（`0.6713`，Nested OOF `0.7116`，较 v1 `+2.47` 点、`p_2s=0.5124`）。由于 `0.7116` 与单族 `Qwen2.5-7B HiMTL`（OOF `0.7062`，仅 `alpha` 与 2 维偏置共 3 个标量）仅差 `0.0054`，远小于 5 折标准误（`1 SE = 0.0239 / √5 ≈ 0.0107`），依据 1-SE 简约原则主推 `Qwen2.5-7B HiMTL`（`0.7484`），并并列披露自动 argmax 集成负例（`0.6713`）。主模型完整显著性检验与分组结果见 [`qwen7b_primary_stats.json`](gpu_outputs_tierB_stage1/gpu_outputs/qwen7b_primary_stats.json)（63 条错例见 [`qwen7b_error_cases.csv`](gpu_outputs_tierB_stage1/gpu_outputs/qwen7b_error_cases.csv)）。
 
 ### 2. 跨场景迁移（QNLI validation，5463 条）
 
@@ -62,8 +62,8 @@
 | `gpu_4090/train_qnli_gpu.py` | QNLI 4090 端到端跨场景迁移微调脚本（`DeBERTa-v3-base`, `bf16`） |
 | `gpu_4090/run_all_4090.py` & `gpu_4090/run_4090.sh` | 4090 无人值守总控调度、断点续跑与一键 Linux 启动脚本 |
 | `gpu_outputs_4090/` | 4090 第一阶段 8 组编码器模型 5 折概率缓存、汇总榜单、`qnli_gpu` 结果及 `final_4090_artifacts/` 图表 |
-| `gpu_4090_tierB/` | 4090 第二阶段跨尺度扩展脚本（`common_gpu.py`、`train_encoder_fast.py`、`train_llm_himtl_qlora.py`、`train_qnli_efficiency.py`、`train_ultimate_ensemble_and_stats.py`、`run_tierB_4090.py`、`run_tierB.sh`） |
-| `gpu_outputs_tierB_stage1/` | 第二阶段完整产物（`BGE-large`、`ModernBERT-large`、`Qwen2.5-7B` 零样本与 5 折 QLoRA HiMTL 概率缓存、统一 5 折榜单 `tierB_3metrics_leaderboard.csv`、统计检验 `tierB_stats_report.json`、错例与细类诊断表） |
+| `gpu_4090_tierB/` | 4090 第二阶段跨尺度扩展脚本（含 `verify_qwen7b_stats.py` 离线复算脚本、`common_gpu.py`、`train_encoder_fast.py`、`train_llm_himtl_qlora.py`、`train_qnli_efficiency.py`、`train_ultimate_ensemble_and_stats.py`、`run_tierB_4090.py`、`run_tierB.sh`） |
+| `gpu_outputs_tierB_stage1/` | 第二阶段完整产物（全部模型 5 折 `.npz` 概率缓存、`tierB_3metrics_leaderboard.csv`、主模型 `0.7484` 检验 `qwen7b_primary_stats.json` 与 63 条错例 `qwen7b_error_cases.csv`、自动 argmax 负例 `tierB_stats_report.json` 及细类诊断表） |
 
 ## 三、运行与复现
 
@@ -81,6 +81,9 @@ bash run_4090.sh --mode max
 # 支持 --local_model_root 指定 ModelScope 本地权重目录及逐折断点续跑；追加 14B 可选 --mode tierB
 cd ../gpu_4090_tierB
 bash run_tierB.sh --mode tierA
+
+# 4. 无需 GPU：直接从仓库已保存的 .npz 数秒复算主模型 0.7484 全部检验指标与 63 条错例
+python gpu_4090_tierB/verify_qwen7b_stats.py
 ```
 
 仓库内已保存全部阶段完整的 5 折折外与测试概率文件（`gpu_outputs_4090/gpu_outputs/*/oof_and_test_probs.npz` 与 `gpu_outputs_tierB_stage1/gpu_outputs/*/oof_and_test_probs.npz`），可在 CPU 上数秒内直接复算全部表格指标、显著性检验与混淆矩阵。

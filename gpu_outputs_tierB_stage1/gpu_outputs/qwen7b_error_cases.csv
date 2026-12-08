@@ -1,0 +1,64 @@
+﻿test_idx,gold_label,pred_label,p_CR,p_Amb,p_CNR,answer_words,seen_url,annotator1,annotator2,annotator3,question
+4,Ambivalent,Clear Reply,0.4631,0.4053,0.1316,140,False,Dodging,Implicit,Dodging,Updating the figure of Iraqi deaths
+10,Ambivalent,Clear Reply,0.4795,0.4793,0.0412,301,True,Implicit,General,Implicit,. Has he changed?
+11,Clear Reply,Ambivalent,0.1796,0.4722,0.3482,193,False,Explicit,Claims ignorance,General,Shape of the multinational force
+13,Clear Reply,Ambivalent,0.1355,0.8228,0.0417,327,True,Explicit,General,Explicit,What have they achieved and what will they leave behind for their successors?
+32,Clear Non-Reply,Ambivalent,0.0281,0.7496,0.2223,128,True,Dodging,Declining to answer,Declining to answer,Why would you agree with Senator McCain or Senator Obama?
+34,Ambivalent,Clear Reply,0.5299,0.4357,0.0345,255,True,Implicit,Deflection,Implicit,Are you still willing to follow a path that seems to be in opposition to the will of the American people?
+36,Clear Reply,Ambivalent,0.1957,0.7459,0.0584,30,False,Explicit,Dodging,Explicit,Is it no longer important to track him down?
+37,Ambivalent,Clear Reply,0.8492,0.1224,0.0284,619,False,Explicit,Implicit,Implicit,New instructions for Secretary Rice's visit to the region
+38,Ambivalent,Clear Reply,0.5648,0.3969,0.0382,829,False,Dodging,General,General,What message do you hope this summit sends to Senator Jon Kyl and other Republicans in the Senate who are resisting voting on and ratifying START in the lame duck session?
+44,Ambivalent,Clear Reply,0.5019,0.4629,0.0352,127,True,Implicit,Implicit,Implicit, Has it improved the chances of something like Mideast peace?
+47,Ambivalent,Clear Reply,0.6444,0.306,0.0497,104,False,Explicit,General,Implicit,Will you pressure the French to contribute more troops?
+51,Clear Reply,Ambivalent,0.1185,0.8335,0.0479,34,False,Explicit,Explicit,Explicit,How do you feel about Plan B in general?
+54,Clear Reply,Ambivalent,0.1248,0.7301,0.1451,163,False,Explicit,Claims ignorance,Explicit,Addressing the desire of Cuban exiles to go home and reclaim their property.
+56,Clear Non-Reply,Ambivalent,0.0255,0.5529,0.4216,19,False,Claims ignorance,Claims ignorance,Dodging," Why wouldn't you be frustrated, sir, about what's happening?"
+59,Ambivalent,Clear Reply,0.6936,0.2779,0.0285,151,False,Explicit,Dodging,General,What do you say to people who are losing patience with gas prices at $3 a gallon?
+67,Clear Reply,Ambivalent,0.396,0.5675,0.0365,136,False,Explicit,Explicit,Explicit,Are the individuals satisfied with the assurances given on the tribal deal?
+72,Clear Non-Reply,Ambivalent,0.014,0.6032,0.3828,4,False,Clarification,Clarification,Clarification,Reappointment of U.S. Attorney Patrick Fitzgerald
+76,Clear Reply,Ambivalent,0.2386,0.7195,0.0419,254,False,Explicit,Explicit,Explicit,What are we to expect in the future regarding the Iranian nuclear issue?
+88,Clear Non-Reply,Ambivalent,0.0281,0.6474,0.3245,217,False,Claims ignorance,Claims ignorance,Deflection,"Mr. President, after 9/11, would the United States have actually attacked Pakistan if President Musharraf had not agreed to cooperate with the war on terrorism? He says that the United States was thre"
+89,Clear Reply,Ambivalent,0.3899,0.5103,0.0998,595,True,Explicit,Explicit,Explicit,Blame for a government shutdown
+96,Ambivalent,Clear Reply,0.6941,0.275,0.0309,427,False,Dodging,Implicit,Implicit,How will you go about persuading the Russians and the Chinese to back those moves if you make them?
+97,Clear Reply,Ambivalent,0.1703,0.7807,0.049,515,True,Explicit,General,Explicit,"Mr. President, your joint statement on missile defense is still far short of a deal for Russian support or even acquiescence on this project. Isn't this just a matter of kicking the can down the road,"
+102,Clear Reply,Ambivalent,0.1078,0.8622,0.03,268,True,Explicit,Implicit,Explicit, Willingness to take action in order to prevent a similar outcome as in 1992.
+106,Ambivalent,Clear Reply,0.4934,0.4658,0.0408,218,False,Dodging,General,Dodging,"Why did you keep saying that there was a relationship between Saddam Hussein, Zarqawi, and Al Qaida despite the report stating there was no link?"
+114,Ambivalent,Clear Reply,0.7537,0.1992,0.0471,96,False,Implicit,General,Implicit,Change in assessment of Mayor Daley's tenure based on the conviction of one of his former officials for rigging city jobs to benefit the mayor's political workers
+131,Ambivalent,Clear Non-Reply,0.0514,0.3793,0.5692,517,False,Dodging,General,Declining to answer,How do you respond to his charges?
+135,Ambivalent,Clear Reply,0.8857,0.0903,0.024,507,True,Explicit,Dodging,General,What is the President's level of concern about protectionism in general?
+136,Ambivalent,Clear Reply,0.7475,0.218,0.0345,184,False,Implicit,Dodging,Implicit,What do you say to both the American people and the international community regarding the recent actions of North Korea?
+140,Ambivalent,Clear Reply,0.5077,0.4515,0.0408,258,True,Implicit,Implicit,Implicit,Are you willing to speak to President Asad to end the crisis in Lebanon?
+154,Clear Reply,Ambivalent,0.365,0.5409,0.0941,1,False,Explicit,Explicit,Explicit,"Can we go back to North Korea, Mr. President?"
+160,Ambivalent,Clear Reply,0.5848,0.376,0.0392,323,False,Explicit,Implicit,Implicit,Why not talk to Syria and Iran directly about this crisis and have a back-and-forth conversation?
+163,Clear Reply,Ambivalent,0.2587,0.6894,0.0518,556,True,Explicit,Dodging,Explicit,"In light of the recent political tumult in Greece causing Americans to lose what they had gained back in their 401(k)s, are you confident that the bailout plan will actually happen and if so, will it "
+169,Ambivalent,Clear Reply,0.5695,0.3968,0.0337,327,True,Implicit,Implicit,Implicit, Assessing the cooperation between the two Presidents: Have there been more pluses or minuses?
+171,Clear Reply,Ambivalent,0.4162,0.4949,0.0889,231,False,Explicit,General,Explicit,Time to start talking about Iraq as being in a civil war?
+174,Clear Reply,Ambivalent,0.2499,0.7081,0.042,144,False,Explicit,Explicit,Explicit,"What are your thoughts on Chinese officials saying that you need to get involved in the six-party talks and stop dealing with the issue of money laundering, and instead focus on the real issue of ball"
+188,Clear Non-Reply,Ambivalent,0.0232,0.7988,0.178,128,True,Dodging,Declining to answer,Declining to answer, Why would this be a good idea or not?
+191,Clear Reply,Ambivalent,0.0425,0.895,0.0625,725,True,Implicit,Explicit,Explicit, Do you trust or believe that the opposition will accept your invitation for a dialog?
+193,Clear Reply,Ambivalent,0.2394,0.6323,0.1283,96,True,Explicit,Dodging,Explicit,. Obstacle to reaching agreement on the KORUS FTA issue
+196,Ambivalent,Clear Reply,0.8623,0.1015,0.0363,124,False,Explicit,General,General,"Are you frustrated, sir?"
+201,Ambivalent,Clear Reply,0.7713,0.1916,0.0372,136,False,Dodging,Implicit,Implicit,Is it because the military is already overtasked?
+207,Ambivalent,Clear Reply,0.7628,0.1963,0.0409,223,True,Partial/half-answer,Implicit,Implicit,Clarification on whether the NIE (National Intelligence Estimate) will result in a change in U.S. policy towards Iran or a shift in focus.
+210,Ambivalent,Clear Reply,0.6216,0.3308,0.0476,311,False,General,General,General,What kind of cooperation do you think is possible between Japan and the United States to resolve the missile issue related to the North Koreans launching Taepodong-2?
+212,Ambivalent,Clear Reply,0.6575,0.2644,0.0782,6,True,Implicit,Implicit,Implicit,Will it happen in the next months?
+228,Ambivalent,Clear Reply,0.7083,0.2546,0.0371,117,True,Implicit,General,Implicit,Alignment of the President's perspective with the Defense Secretary's response
+238,Ambivalent,Clear Non-Reply,0.02,0.3578,0.6223,517,False,Dodging,General,Declining to answer,Is it factually accurate that the administration had no meetings on bin Laden for 9 months after he left office?
+239,Clear Reply,Ambivalent,0.3619,0.587,0.0511,319,False,Explicit,Explicit,General,What steps will you be doing in order to help Iraq to get out of chapter 7?
+250,Clear Reply,Ambivalent,0.3681,0.5695,0.0624,117,True,Explicit,Explicit,Explicit,Communication with the Defense Secretary
+252,Clear Reply,Ambivalent,0.1921,0.7716,0.0363,57,False,Explicit,Explicit,Explicit,What is the pressure point?
+255,Clear Reply,Ambivalent,0.1895,0.7688,0.0417,476,False,Explicit,Explicit,Explicit,"What can President Bush and President Putin do to stop the violence and fighting in the Middle East, given the divisions among allies concerning Israel's use of excessive force?"
+257,Clear Reply,Ambivalent,0.1604,0.7911,0.0485,290,False,Explicit,Deflection,Explicit,Contrast the impact on the economy if Republicans retain control of Congress versus what happens if Democrats take over.
+261,Ambivalent,Clear Reply,0.7201,0.2467,0.0332,413,False,Partial/half-answer,General,Explicit,"How do you feel about a lot of the foreign-owned companies buying out U.S. tech companies, especially those that have military contracts?"
+264,Clear Non-Reply,Ambivalent,0.021,0.5763,0.4026,210,False,Claims ignorance,Claims ignorance,Claims ignorance,Closing Guantanamo Bay
+277,Clear Non-Reply,Ambivalent,0.1744,0.6907,0.1349,598,True,Declining to answer,Dodging,Declining to answer,Are you prepared to pass on the fate of the war to the next President?
+278,Ambivalent,Clear Reply,0.6941,0.2658,0.0401,306,True,Implicit,Implicit,Implicit,How will you work with someone who has such little respect for your leadership and who is third in line to the Presidency?
+279,Ambivalent,Clear Reply,0.6346,0.3267,0.0387,497,True,Explicit,Implicit,Implicit,Was the President able to give President Karzai the assurances he sought about reducing civilian casualties in Afghanistan?
+281,Ambivalent,Clear Reply,0.8842,0.0487,0.0671,4,True,Implicit,General,General, Did she go already?
+284,Ambivalent,Clear Reply,0.5274,0.4033,0.0693,497,True,Explicit,Dodging,Implicit,Do they still have concerns about Iran's role in Afghanistan?
+285,Clear Non-Reply,Ambivalent,0.0164,0.6903,0.2933,4,False,Clarification,Clarification,Clarification,Possible appointment to another position at the Department of Justice
+289,Ambivalent,Clear Reply,0.735,0.2226,0.0424,553,True,Implicit,General,Explicit,What say you about the U.S. boycotting the conference?
+290,Clear Reply,Ambivalent,0.186,0.7742,0.0398,486,False,Implicit,Explicit,Explicit,What is different about the current set of warnings?
+293,Clear Reply,Ambivalent,0.4206,0.532,0.0474,750,True,Explicit,General,Explicit,Are you following this movement?
+299,Clear Reply,Ambivalent,0.1571,0.7674,0.0755,15,False,Explicit,Explicit,Explicit,"And if not, why not?"
+300,Clear Non-Reply,Ambivalent,0.0112,0.6004,0.3885,2,True,Clarification,Clarification,Clarification, Previous conversations with Prime Minister Maliki: Did you feel confident that he shares your view on Iraq?
