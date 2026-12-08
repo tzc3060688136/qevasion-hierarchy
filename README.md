@@ -1,6 +1,6 @@
 # QEvasion 问答回避检测、层级多任务建模（HiMTL）与跨场景迁移
 
-自然语言处理课程实验与期末大作业的完整代码与结果仓库。实验包含 **CPU 轻量特征工程** 与 **RTX 4090 端到端交叉编码器 + 层级多任务学习（HiMTL）** 两个完整阶段：源任务为 QEvasion（美国总统访谈问答对，三分类清晰度 + 九类回避策略），迁移任务为 QNLI（句子是否蕴含问题答案）。
+自然语言处理课程实验与期末大作业的完整代码与结果仓库。实验包含 **CPU 轻量特征工程**、**RTX 4090 多架构交叉编码器（HiMTL）** 与 **RTX 4090 `Qwen2.5-7B-Instruct` 1024 长窗口 4-bit QLoRA 层级微调** 三个完整阶段：源任务为 QEvasion（美国总统访谈问答对，三分类清晰度 + 九类回避策略），迁移任务为 QNLI（句子是否蕴含问题答案）。
 
 报告题目：**从策略到清晰度：QEvasion 问答回避检测的层级标签分析与跨场景迁移**
 
@@ -14,13 +14,20 @@
 | CPU TF-IDF + LR | 0.5422 | 0.4300 | 0.2484 | 0.6815 | 0.3600 | bigram + balanced |
 | CPU MiniLM + LR | 0.6299 | 0.4355 | 0.3684 | 0.7564 | 0.1818 | 1536 维冻结句对特征 |
 | CPU 混合线性改进 | 0.6688 | 0.5367 | 0.4615 | 0.7780 | 0.3704 | 词袋 + 句对 + 14 维结构 + 偏置 |
+| 4090 BGE-L HiMTL | 0.6721 | 0.5398 | 0.3969 | 0.7860 | 0.4364 | 增量编码器对照（512） |
+| 4090 ModernBERT-L HiMTL | 0.6429 | 0.5614 | 0.4267 | 0.7402 | 0.5172 | 原生 1024 长窗口编码器 |
 | 4090 DeBERTa-L Flat-3 | 0.6883 | 0.6123 | 0.5098 | 0.7753 | 0.5517 | 扁平 3 类对照（640 首尾截断） |
-| 4090 ELECTRA-L HiMTL | 0.6851 | 0.5995 | **0.5465** | 0.7643 | 0.4878 | 异构大骨干，单模最高 CR F1 |
-| 4090 RoBERTa-L HiMTL | **0.7175** | 0.6230 | 0.4812 | **0.8046** | 0.5833 | 异构大骨干，最高 Acc / Amb F1 |
-| 4090 DeBERTa-L HiMTL | 0.6981 | 0.6298 | 0.5229 | 0.7802 | 0.5862 | 最强单模（粗细双头 + 树 KL） |
-| **4090 异构概率加权集成（最终）** | **0.7110** | **0.6466** | **0.5395** | **0.7901** | **0.6102** | **DeBERTa-L+Focal+ELECTRA-L+词袋+OOF 偏置** |
+| 4090 ELECTRA-L HiMTL | 0.6851 | 0.5995 | 0.5465 | 0.7643 | 0.4878 | 异构编码器骨干 |
+| 4090 RoBERTa-L HiMTL | 0.7175 | 0.6230 | 0.4812 | 0.8046 | 0.5833 | 异构编码器骨干 |
+| 4090 DeBERTa-L HiMTL | 0.6981 | 0.6298 | 0.5229 | 0.7802 | 0.5862 | 编码器最强单模（粗细双头 + 树 KL） |
+| 4090 v1 异构编码器集成 | 0.7110 | 0.6466 | 0.5395 | 0.7901 | 0.6102 | DeBERTa-L+Focal+ELECTRA-L+词袋+OOF 偏置 |
+| 4090 Qwen2.5-7B 零样本（3 提示集成） | 0.7175 | 0.4581 | 0.2637 | 0.8249 | 0.2857 | HiEPS 风格三提示对照（偏向多数类） |
+| 4090 Qwen2.5-7B HiMTL（raw） | 0.7922 | 0.7415 | 0.6790 | 0.8454 | 0.7000 | 1024 长窗口 4-bit QLoRA 树软融合未校准 |
+| **4090 Qwen2.5-7B HiMTL（最佳）** | **0.7955** | **0.7484** | **0.6790** | **0.8482** | **0.7179** | **树软融合 (`alpha=0.8`) + OOF 偏置校准** |
 
-- 相比 CPU 改进模型（`0.5367`）：**Macro-F1 +10.99**，**Clear Reply F1 +7.80**，**Clear Non-Reply F1 +23.98**（召回 `18/23 = 78.26%`，且零条错判为 Clear Reply）。
+- 相比 v1 编码器集成（`0.6466`）：**Macro-F1 +10.18 个百分点**（10,000 次配对 Bootstrap 双侧 `p=0.0256`，精确 McNemar `+58/-32, p=0.0081`），**Clear Reply F1 +13.95**，**Clear Non-Reply F1 +10.77**（Precision `0.8750`，假阳性从 `18` 降至 `2`），双向极端误判全部为 `0`（`CNR→CR 0/23`、`CR→CNR 0/79`）。
+- **来源抗泄漏压力测试**：190 条未见采访 `Macro-F1 = 0.7637`（`Acc 0.8105`），高于 118 条同源采访的 `0.7232`（`Acc 0.7712`）；高置信 `p≥0.90` 的 60 条样本错例 `0/60`。
+- **弱编码器堆叠负例**：将弱编码器（如 BGE `0.5398`）与 7B 一起送入高维 `StackingLR`（`0.6911`）或 `BGE kNN` 纠偏（`0.6713`），虽在嵌套 OOF 上略高（`0.7116 vs 0.7062`），测试集反而下降，故保留低自由度 `Qwen2.5-7B` 树软融合作为最终主模型。
 
 ### 2. 跨场景迁移（QNLI validation，5463 条）
 
@@ -39,7 +46,9 @@
   - 纯九类硬聚合（`fine9_hard`）仍因 `Ambivalent` 五子类概率稀释跌至 `0.4702`；
   - 精确树矩阵概率软聚合 + OOF 校准（`fine9_soft`）跃升至 **`0.6172`**（反超扁平三分类 `flat3` 的 `0.6123`），且拿到全场最高单模 `Clear Non-Reply F1 = 0.6207`；
   - **HiMTL 双向树一致性多任务学习**单模达 **`0.6298`**（高于 `flat3` `+1.75`，高于去完整原问消融版 `himtl_plain` `0.5969` `+3.29`）；
-  - 9 细类折外诊断：`Ambivalent` 五策略误判为 `Clear Reply` 的比例由 CPU 阶段的 `27.6%–33.2%` 降至 `13.2%–23.0%`，`Clear Non-Reply` 三子类识别率全面提升至 `54.6%–76.1%`。
+- **RTX 4090 `Qwen2.5-7B` 1024 长窗口 QLoRA 扩展**：
+  - 双头树软融合（`alpha=0.8`）相对校准后单粗头（`0.7335`）再增 `+1.49` 点至 **`0.7484`**（未校准口径 `0.7415 vs 0.7345`），粗细双头一致率达到 **OOF `95.01%` / Test `93.18%`**；
+  - 9 细类折外诊断：`Explicit` 粗类正确率升至 `65.40%`（`Dodging→CR` 压至 `8.78%`），极小尾部类 `Partial/half-answer`（`n=79`）在 9 类细头召回为 `0.0000` 时经软融合粗类正确率仍保持 `68.35%`。
 
 ## 二、目录结构
 
@@ -52,7 +61,9 @@
 | `gpu_4090/train_ensemble_and_eval.py` | 异构多模型 5 折 OOF 零泄漏集成、三大核心指标榜单与混淆矩阵/对比图产出 |
 | `gpu_4090/train_qnli_gpu.py` | QNLI 4090 端到端跨场景迁移微调脚本（`DeBERTa-v3-base`, `bf16`） |
 | `gpu_4090/run_all_4090.py` & `gpu_4090/run_4090.sh` | 4090 无人值守总控调度、断点续跑与一键 Linux 启动脚本 |
-| `gpu_outputs_4090/` | 4090 全部 8 组模型 5 折概率缓存、汇总榜单、`qnli_gpu` 结果及 `final_4090_artifacts/` 论文级高清图表 |
+| `gpu_outputs_4090/` | 4090 第一阶段 8 组编码器模型 5 折概率缓存、汇总榜单、`qnli_gpu` 结果及 `final_4090_artifacts/` 图表 |
+| `gpu_4090_tierB/` | 4090 第二阶段跨尺度扩展脚本（`common_gpu.py`、`train_encoder_fast.py`、`train_llm_himtl_qlora.py`、`train_qnli_efficiency.py`、`train_ultimate_ensemble_and_stats.py`、`run_tierB_4090.py`、`run_tierB.sh`） |
+| `gpu_outputs_tierB_stage1/` | 第二阶段完整产物（`BGE-large`、`ModernBERT-large`、`Qwen2.5-7B` 零样本与 5 折 QLoRA HiMTL 概率缓存、统一 5 折榜单 `tierB_3metrics_leaderboard.csv`、统计检验 `tierB_stats_report.json`、错例与细类诊断表） |
 
 ## 三、运行与复现
 
@@ -61,9 +72,15 @@
 set HF_ENDPOINT=https://hf-mirror.com
 .venv\Scripts\python.exe run_all.py
 
-# 2. RTX 4090（24 GB）端到端全量冲分与全部消融（Linux，bf16，约 5.2 小时）
+# 2. RTX 4090（24 GB）第一阶段多架构编码器微调与消融（Linux，bf16，约 5.2 小时）
 cd gpu_4090
 bash run_4090.sh --mode max
+
+# 3. RTX 4090（24 GB）第二阶段跨尺度扩展（BGE / ModernBERT / Qwen2.5-7B 零样本与 5 折 QLoRA HiMTL，约 6.0 小时）
+# 环境：PyTorch 2.5.1+cu124, transformers 4.49.0, peft 0.14.0, bitsandbytes 0.45.2
+# 支持 --local_model_root 指定 ModelScope 本地权重目录及逐折断点续跑；追加 14B 可选 --mode tierB
+cd ../gpu_4090_tierB
+bash run_tierB.sh --mode tierA
 ```
 
-仓库内已保存完整的 5 折折外与测试概率文件（`gpu_outputs_4090/gpu_outputs/*/oof_and_test_probs.npz`），可直接复用验证全部表格指标与混淆矩阵。
+仓库内已保存全部阶段完整的 5 折折外与测试概率文件（`gpu_outputs_4090/gpu_outputs/*/oof_and_test_probs.npz` 与 `gpu_outputs_tierB_stage1/gpu_outputs/*/oof_and_test_probs.npz`），可在 CPU 上数秒内直接复算全部表格指标、显著性检验与混淆矩阵。

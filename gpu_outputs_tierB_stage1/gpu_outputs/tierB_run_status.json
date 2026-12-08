@@ -1,0 +1,20 @@
+[
+  {
+    "tag": "1/6 bge_large_himtl (SDPA + 原型向量)",
+    "ok": true,
+    "rc": 0,
+    "elapsed_sec": 689.8
+  },
+  {
+    "tag": "2/6 modernbert_large_himtl (原生 1024 长窗口)",
+    "ok": true,
+    "rc": 0,
+    "elapsed_sec": 1690.3
+  },
+  {
+    "tag": "3/6 Qwen2.5-7B-Instruct (零样本3提示 + 5折 QLoRA HiMTL 1024)",
+    "ok": true,
+    "rc": 0,
+    "elapsed_sec": 19110.5
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "exp_name": "deberta_large_flat3",
+  "model_name": "microsoft/deberta-v3-large",
+  "mode": "flat3",
+  "max_length": 640,
+  "use_rich_context": true,
+  "amp": "bf16",
+  "folds": [
+    {
+      "fold": 0,
+      "best_epoch": 4,
+      "best_val_f1": 0.6415,
+      "sec": 615.3
+    },
+    {
+      "fold": 1,
+      "best_epoch": 5,
+      "best_val_f1": 0.6112,
+      "sec": 621.4
+    },
+    {
+      "fold": 2,
+      "best_epoch": 3,
+      "best_val_f1": 0.6091,
+      "sec": 608.6
+    },
+    {
+      "fold": 3,
+      "best_epoch": 5,
+      "best_val_f1": 0.6498,
+      "sec": 643.6
+    },
+    {
+      "fold": 4,
+      "best_epoch": 4,
+      "best_val_f1": 0.664,
+      "sec": 637.8
+    }
+  ],
+  "results": {
+    "flat3_raw": {
+      "oof_macro_f1": 0.636205201459933,
+      "test": {
+        "accuracy": 0.6883116883116883,
+        "macro_precision": 0.5910382025959915,
+        "macro_recall": 0.6504863274396967,
+        "macro_f1": 0.6122789004916569,
+        "Clear Reply_P": 0.527027027027027,
+        "Clear Reply_R": 0.4936708860759494,
+        "Clear Reply_F1": 0.5098039215686274,
+        "Ambivalent_P": 0.7889447236180904,
+        "Ambivalent_R": 0.7621359223300971,
+        "Ambivalent_F1": 0.7753086419753087,
+        "Clear Non-Reply_P": 0.45714285714285713,
+        "Clear Non-Reply_R": 0.6956521739130435,
+        "Clear Non-Reply_F1": 0.5517241379310345
+      }
+    },
+    "flat3_oof_bias": {
+      "oof_macro_f1": 0.6366463590201239,
+      "bias": [
+        0.020000000000000004,
+        0.0,
+        -0.009999999999999995
+      ],
+      "test": {
+        "accuracy": 0.6883116883116883,
+        "macro_precision": 0.5910382025959915,
+        "macro_recall": 0.6504863274396967,
+        "macro_f1": 0.6122789004916569,
+        "Clear Reply_P": 0.527027027027027,
+        "Clear Reply_R": 0.4936708860759494,
+        "Clear Reply_F1": 0.5098039215686274,
+        "Ambivalent_P": 0.7889447236180904,
+        "Ambivalent_R": 0.7621359223300971,
+        "Ambivalent_F1": 0.7753086419753087,
+        "Clear Non-Reply_P": 0.45714285714285713,
+        "Clear Non-Reply_R": 0.6956521739130435,
+        "Clear Non-Reply_F1": 0.5517241379310345
+      }
+    }
+  }
+}

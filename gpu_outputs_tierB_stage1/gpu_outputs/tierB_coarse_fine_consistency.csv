@@ -1,0 +1,10 @@
+﻿exp,family,oof_consistency,test_consistency
+bge_large_himtl,encoder,0.8208,0.8701
+deberta_base_himtl,encoder,0.8619,0.7955
+deberta_large_himtl,encoder,0.868,0.8019
+deberta_large_himtl_focal,encoder,0.8242,0.7695
+deberta_large_himtl_plain,encoder,0.8823,0.8604
+electra_large_himtl,encoder,0.8854,0.8084
+modernbert_large_himtl,encoder,0.8886,0.8474
+qwen7b_himtl_qlora,llm_qlora,0.9501,0.9318
+roberta_large_himtl,encoder,0.837,0.8442

@@ -1,0 +1,69 @@
+{
+  "exp_name": "qwen7b_zeroshot",
+  "model_name": "/root/offline_models/Qwen2.5-7B-Instruct",
+  "mode": "zeroshot",
+  "elapsed_sec": 133.3,
+  "amp": "bf16",
+  "results": {
+    "zeroshot_standard": {
+      "accuracy": 0.685064935064935,
+      "macro_precision": 0.8932893289328933,
+      "macro_recall": 0.36470372408732343,
+      "macro_f1": 0.32971637696825284,
+      "Clear Reply_P": 1.0,
+      "Clear Reply_R": 0.05063291139240506,
+      "Clear Reply_F1": 0.0963855421686747,
+      "Ambivalent_P": 0.6798679867986799,
+      "Ambivalent_R": 1.0,
+      "Ambivalent_F1": 0.8094302554027505,
+      "Clear Non-Reply_P": 1.0,
+      "Clear Non-Reply_R": 0.043478260869565216,
+      "Clear Non-Reply_F1": 0.08333333333333333
+    },
+    "zeroshot_taxonomy": {
+      "accuracy": 0.3538961038961039,
+      "macro_precision": 0.6691675333036201,
+      "macro_recall": 0.36873879024602235,
+      "macro_f1": 0.26630201630201633,
+      "Clear Reply_P": 0.27165354330708663,
+      "Clear Reply_R": 0.8734177215189873,
+      "Clear Reply_F1": 0.4144144144144144,
+      "Ambivalent_P": 0.7358490566037735,
+      "Ambivalent_R": 0.18932038834951456,
+      "Ambivalent_F1": 0.30115830115830117,
+      "Clear Non-Reply_P": 1.0,
+      "Clear Non-Reply_R": 0.043478260869565216,
+      "Clear Non-Reply_F1": 0.08333333333333333
+    },
+    "zeroshot_pragmatic": {
+      "accuracy": 0.6493506493506493,
+      "macro_precision": 0.5958517329051252,
+      "macro_recall": 0.5454900053967118,
+      "macro_f1": 0.48754281085108153,
+      "Clear Reply_P": 0.8,
+      "Clear Reply_R": 0.20253164556962025,
+      "Clear Reply_F1": 0.32323232323232326,
+      "Ambivalent_P": 0.723404255319149,
+      "Ambivalent_R": 0.8252427184466019,
+      "Ambivalent_F1": 0.7709750566893424,
+      "Clear Non-Reply_P": 0.2641509433962264,
+      "Clear Non-Reply_R": 0.6086956521739131,
+      "Clear Non-Reply_F1": 0.3684210526315789
+    },
+    "zeroshot_3prompt_ensemble": {
+      "accuracy": 0.7175324675324676,
+      "macro_precision": 0.8348224513172967,
+      "macro_recall": 0.44031913624114577,
+      "macro_f1": 0.4581334158798948,
+      "Clear Reply_P": 1.0,
+      "Clear Reply_R": 0.1518987341772152,
+      "Clear Reply_F1": 0.26373626373626374,
+      "Ambivalent_P": 0.7044673539518901,
+      "Ambivalent_R": 0.9951456310679612,
+      "Ambivalent_F1": 0.8249496981891348,
+      "Clear Non-Reply_P": 0.8,
+      "Clear Non-Reply_R": 0.17391304347826086,
+      "Clear Non-Reply_F1": 0.2857142857142857
+    }
+  }
+}

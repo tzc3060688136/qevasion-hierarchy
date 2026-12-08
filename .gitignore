@@ -15,3 +15,10 @@ hf_cache/
 # 系统文件
 Thumbs.db
 .DS_Store
+
+# 内部操作笔记、冗余副本与含旧版控制台打印的临时输出
+gpu_4090_tierB/README_TierB操作手册.md
+gpu_4090_tierB/gpu_outputs/
+gpu_outputs_tierB/
+gpu_outputs_tierB_stage1/nohup_tierB.out
+gpu_outputs_tierB_stage1/tierB_run.log

@@ -1,0 +1,10 @@
+﻿evasion_label,coarse_gold,n,pred_CR,pred_Amb,pred_CNR,coarse_acc
+Explicit,Clear Reply,1052,0.6359,0.347,0.0171,0.6359
+Dodging,Ambivalent,706,0.0708,0.8569,0.0722,0.8569
+Implicit,Ambivalent,488,0.2029,0.7623,0.0348,0.7623
+General,Ambivalent,386,0.1451,0.8109,0.044,0.8109
+Deflection,Ambivalent,381,0.1024,0.8609,0.0367,0.8609
+Declining to answer,Clear Non-Reply,145,0.0276,0.269,0.7034,0.7034
+Claims ignorance,Clear Non-Reply,119,0.0336,0.3697,0.5966,0.5966
+Clarification,Clear Non-Reply,92,0.0109,0.2283,0.7609,0.7609
+Partial/half-answer,Ambivalent,79,0.2405,0.6709,0.0886,0.6709
